@@ -1,13 +1,14 @@
 // Layar masuk (akun orang tua) dan pilih profil anak.
 import { h, mount } from '../ui/dom.js';
 import { tenant } from '../config/tenant.js';
+import { logoHtml } from '../ui/art.js';
 
 export function loginScreen(app) {
   const msg = h('p', { class: 'feedback soft', role: 'status' });
   const btn = h(
     'button',
     {
-      class: 'btn primary big',
+      class: 'btn blue big',
       onclick: async () => {
         btn.disabled = true;
         msg.textContent = 'Membuka halaman masuk Google...';
@@ -32,9 +33,10 @@ export function loginScreen(app) {
     h(
       'section',
       { class: 'screen center' },
-      h('div', { class: 'logo', html: '<img src="/icon.svg" alt="" width="96" height="96">' }),
-      h('h1', {}, tenant.appName),
-      h('p', { class: 'muted' }, 'Untuk orang tua: masuk sekali dengan akun Google. Setelah itu anak bisa langsung main, dan progresnya bisa dilihat dari HP atau laptop mana saja.'),
+      h('div', { class: 'hero-bg' }),
+      h('div', { style: { marginTop: '40px' }, html: logoHtml(120, true) }),
+      h('p', { class: 'tagline' }, 'detektif cilik, belajar teliti'),
+      h('p', { style: { fontWeight: 800, marginTop: '18px', background: 'rgba(255,255,255,.85)', padding: '12px 14px', borderRadius: '16px' } }, 'Untuk orang tua: masuk sekali dengan akun Google. Setelah itu anak bisa langsung main, dan progresnya bisa dilihat dari HP atau laptop mana saja.'),
       btn,
       msg
     )
@@ -47,8 +49,8 @@ export function profilesScreen(app) {
     h(
       'section',
       { class: 'screen center' },
-      h('p', { class: 'eyebrow' }, tenant.appName),
-      h('h2', {}, 'Siapa yang mau main?'),
+      h('div', { html: logoHtml(64) }),
+      h('h1', {}, 'Siapa yang mau main?'),
       h(
         'div',
         { class: 'profile-grid' },

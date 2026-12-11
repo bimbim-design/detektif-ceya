@@ -1,6 +1,6 @@
 // Service worker sederhana: app tetap bisa dibuka saat sinyal jelek.
 // Strategi: network dulu, kalau gagal pakai cache.
-const CACHE = 'detektif-v1';
+const CACHE = 'lupi-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

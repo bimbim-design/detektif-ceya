@@ -2,7 +2,8 @@
 // Semua simpan/muat lewat storage adapter.
 
 import { defaultSettings, tenant } from '../config/tenant.js';
-import { ITEMS, isUnlocked, itemById } from './items.js';
+import { ACCESSORIES, isUnlocked } from './items.js';
+import { DEFAULT_LOOK } from '../ui/art.js';
 import { today } from '../ui/dom.js';
 
 export const CONDITIONS = [
@@ -27,7 +28,8 @@ const blank = () => ({
   lastPracticed: {},
   rustCleaned: 0,
   jurus: { napas: 0, lewati: 0, pecah: 0 },
-  equipped: { baju: 'gamis-lavender', kerudung: 'kerudung-pink', kacamata: null, sepatu: 'sepatu-putih', tas: null },
+  look: { ...DEFAULT_LOOK },
+  onboarded: false,
   playDays: [],
 });
 
@@ -35,6 +37,8 @@ export async function loadState(storage) {
   const saved = await storage.load('state');
   const s = { ...blank(), ...(saved || {}) };
   s.settings = { ...defaultSettings, ...(s.settings || {}) };
+  s.look = { ...DEFAULT_LOOK, ...(s.look || {}) };
+  delete s.equipped; // sistem kostum lama
   for (const subj of tenant.subjects) if (!s.levels[subj]) s.levels[subj] = 1;
   return s;
 }
@@ -67,9 +71,9 @@ export function progressSummary(s) {
   };
 }
 
-export function unlockedItems(s) {
+export function unlockedAccessories(s) {
   const p = progressSummary(s);
-  return ITEMS.filter((i) => isUnlocked(i, p));
+  return ACCESSORIES.filter((i) => isUnlocked(i, p)).map((i) => i.id);
 }
 
 const statLevel = (points) => 1 + Math.floor(Math.sqrt(Math.max(0, points)));
@@ -85,9 +89,8 @@ export function stats(s) {
     hafalan: statLevel(correct('mutun') / 2),
   };
   const bonus = {};
-  for (const id of Object.values(s.equipped)) {
-    const it = id && itemById(id);
-    if (!it) continue;
+  for (const it of ACCESSORIES) {
+    if (!s.look?.[it.id]) continue;
     for (const [k, v] of Object.entries(it.bonus)) bonus[k] = (bonus[k] || 0) + v;
   }
   return Object.fromEntries(Object.entries(base).map(([k, v]) => [k, { base: v, bonus: bonus[k] || 0 }]));

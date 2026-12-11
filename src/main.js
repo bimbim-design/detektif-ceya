@@ -5,6 +5,7 @@ import { createLocalStorage } from './storage/local.js';
 import { loadContent } from './content/loader.js';
 import { loadState, saveState } from './game/state.js';
 import { setSound } from './ui/sound.js';
+import { setVoice, stop as stopVoice } from './ui/voice.js';
 import { h, mount } from './ui/dom.js';
 import { homeScreen } from './screens/home.js';
 import { sessionScreen } from './screens/session.js';
@@ -43,11 +44,15 @@ async function boot() {
     bank: {},
     contentSource: '',
     go(name, params) {
+      stopVoice();
       const screen = SCREENS[name] || homeScreen;
       Promise.resolve(screen(app, params)).catch((err) => showError(root, err, app));
     },
     applySettings() {
-      setSound(app.state?.settings?.sound !== false);
+      const s = app.state?.settings || {};
+      setSound(s.sound !== false);
+      setVoice(s.narasi !== false);
+      document.documentElement.classList.toggle('calm', !!s.modeTenang);
     },
 
     /** Setelah orang tua masuk: siapkan profil, pindahkan data lama, lalu pilih profil. */

@@ -246,6 +246,24 @@ function dashboard(app) {
       setting('Level terendah', 'minLevel', 1, 5),
       setting('Level tertinggi', 'maxLevel', 1, 5),
       h('div', { class: 'setting' }, h('span', {}, 'Kondisi latihan'), ladderSel),
+      h('label', { class: 'setting' }, h('span', {}, 'Narasi suara (bahasa Indonesia)'), h('input', {
+        type: 'checkbox',
+        checked: state.settings.narasi,
+        onchange: async (e) => {
+          state.settings.narasi = e.target.checked;
+          app.applySettings();
+          await saveState(app.storage, state);
+        },
+      })),
+      h('label', { class: 'setting' }, h('span', {}, 'Mode tenang (kurangi animasi & gangguan)'), h('input', {
+        type: 'checkbox',
+        checked: state.settings.modeTenang,
+        onchange: async (e) => {
+          state.settings.modeTenang = e.target.checked;
+          app.applySettings();
+          await saveState(app.storage, state);
+        },
+      })),
       h('label', { class: 'setting' }, h('span', {}, 'Efek suara'), h('input', {
         type: 'checkbox',
         checked: state.settings.sound,

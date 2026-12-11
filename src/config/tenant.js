@@ -12,7 +12,7 @@ const list = (v, fallback) =>
 
 export const tenant = Object.freeze({
   id: env.VITE_TENANT_ID || 'demo',
-  appName: env.VITE_APP_NAME || 'Detektif Cilik',
+  appName: env.VITE_APP_NAME || 'Lupi',
   playerName: env.VITE_PLAYER_NAME || 'Cilik',
   sheetId: env.VITE_SHEET_ID || '',
   subjects: list(env.VITE_SUBJECTS, 'matematika,bahasa_arab,mutun'),
@@ -26,6 +26,8 @@ export const defaultSettings = Object.freeze({
   minLevel: 1,
   maxLevel: 5,
   sound: true,
+  narasi: true,
+  modeTenang: false,
 });
 
 export const SUBJECT_LABEL = {

@@ -3,15 +3,15 @@ import { defineConfig, loadEnv } from 'vite';
 // Plugin kecil: judul halaman & manifest PWA ikut config tenant,
 // jadi tenant baru cukup ganti environment variable, tanpa sentuh kode.
 function tenantPwa(env) {
-  const name = env.VITE_APP_NAME || 'Detektif';
+  const name = env.VITE_APP_NAME || 'Lupi';
   const manifest = {
     name,
     short_name: name.slice(0, 12),
     start_url: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#fdf7fa',
-    theme_color: '#f6e7ef',
+    background_color: '#FFF8E6',
+    theme_color: '#FFC21A',
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
   };
   return {

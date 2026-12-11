@@ -1,18 +1,20 @@
 // Chapter 1: Misteri Kitab yang Hilang di Perpustakaan Madrasah.
 // Tidak horor, tanpa sihir, tanpa penjahat menakutkan.
 // Format data sengaja sederhana supaya chapter berikutnya tinggal menambah file sejenis.
-// `{nama}` diganti nama pemain dari config tenant.
+// `{nama}` diganti nama profil anak. who = tokoh yang bicara (lihat CAST di ui/art.js), scene = latar adegan.
 
 export const chapter1 = {
   id: 'ch1',
   title: 'Misteri Kitab yang Hilang',
+  short: ['Kitab Hilang', 'Tinta Biru', 'Gembok Angka', 'Saksi', 'Menyimpulkan'],
   sessions: [
     {
       title: 'Kitab Ustadzah Hilang!',
+      scene: 'perpustakaan',
       intro: [
-        'Assalamu’alaikum, Detektif {nama}!',
-        'Kitab catatan Ustadzah Aisyah hilang dari meja perpustakaan. Besok ujian, dan kitab itu berisi daftar soalnya.',
-        'Ayo kumpulkan petunjuk. Satu misi selesai = satu petunjuk.',
+        { who: 'ustadzah', text: 'Assalamu’alaikum, Detektif {nama}!' },
+        { who: 'ustadzah', text: 'Kitab catatanku hilang dari meja perpustakaan. Besok ujian, dan kitab itu berisi daftar soalnya.' },
+        { who: 'narator', text: 'Ayo kumpulkan petunjuk. Satu misi selesai = satu petunjuk.' },
       ],
       missions: [
         { subject: 'matematika', count: 4, clue: 'Ada jejak sepatu kecil berlumpur menuju rak paling belakang.' },
@@ -23,7 +25,11 @@ export const chapter1 = {
     },
     {
       title: 'Tinta Biru',
-      intro: ['Hanya tiga orang yang memakai tinta biru: Pak Umar penjaga perpustakaan, Kak Hafsah, dan Bilal.', 'Kita periksa satu per satu dengan teliti.'],
+      scene: 'lorong',
+      intro: [
+        { who: 'narator', text: 'Hanya tiga orang yang memakai tinta biru: Pak Umar penjaga perpustakaan, Kak Hafsah, dan Bilal.' },
+        { who: 'ustadzah', text: 'Kita periksa satu per satu dengan teliti, ya.' },
+      ],
       missions: [
         { subject: 'bahasa_arab', count: 3, clue: 'Pak Umar mencatat: "Pagi ini saya membersihkan rak belakang."' },
         { subject: 'matematika', count: 4, clue: 'Jadwal piket menunjukkan Bilal datang paling pagi.' },
@@ -33,7 +39,11 @@ export const chapter1 = {
     },
     {
       title: 'Gembok Angka',
-      intro: ['Di gudang ada lemari dengan gembok angka.', 'Pecahkan soal untuk membuka gemboknya.'],
+      scene: 'gudang',
+      intro: [
+        { who: 'umar', text: 'Di gudang ini ada lemari dengan gembok angka.' },
+        { who: 'umar', text: 'Pecahkan soalnya untuk membuka gemboknya!' },
+      ],
       missions: [
         { subject: 'matematika', count: 5, clue: 'Di dalam lemari ada lem kayu dan kertas sampul baru.' },
         { subject: 'bahasa_arab', count: 3, clue: 'Ada catatan: "Perbaiki sampul yang sobek."' },
@@ -43,7 +53,11 @@ export const chapter1 = {
     },
     {
       title: 'Saksi di Halaman',
-      intro: ['Bilal bercerita kalau tadi pagi ia melihat sesuatu jatuh dari rak.', 'Dengarkan baik-baik, jangan buru-buru menyimpulkan.'],
+      scene: 'halaman',
+      intro: [
+        { who: 'bilal', text: 'Tadi pagi aku melihat sesuatu jatuh dari rak!' },
+        { who: 'ustadzah', text: 'Dengarkan baik-baik, jangan buru-buru menyimpulkan.' },
+      ],
       missions: [
         { subject: 'mutun', count: 3, clue: 'Bilal melihat sebuah kitab jatuh saat rak miring.' },
         { subject: 'matematika', count: 4, clue: 'Bilal memberikan kitab itu kepada orang dewasa terdekat.' },
@@ -53,7 +67,11 @@ export const chapter1 = {
     },
     {
       title: 'Saatnya Menyimpulkan',
-      intro: ['Semua petunjuk sudah terkumpul.', 'Detektif hebat membaca ulang petunjuknya sebelum menjawab. Siap?'],
+      scene: 'perpustakaan',
+      intro: [
+        { who: 'narator', text: 'Semua petunjuk sudah terkumpul.' },
+        { who: 'ustadzah', text: 'Detektif hebat membaca ulang petunjuknya sebelum menjawab. Siap?' },
+      ],
       missions: [
         { subject: 'matematika', count: 4, clue: 'Petunjuk terakhir: kitab yang sampulnya sobek butuh diperbaiki dulu.' },
         { subject: 'bahasa_arab', count: 3, clue: 'Kitab yang sudah rapi biasanya disimpan di meja penjaga perpustakaan.' },
