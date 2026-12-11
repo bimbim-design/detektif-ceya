@@ -169,3 +169,12 @@ tbody th { text-align: start; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .prompt.slow span, .prompt.slow bdi { opacity: 1; }
 }
+
+/* Akun & profil */
+.head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.link-small { background: none; border: none; color: var(--accent); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+.profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+.profile-card { font: inherit; display: grid; justify-items: center; gap: 8px; padding: 18px 10px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.profile-initial { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+.text-input { font: inherit; flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); }
+.logo img { display: block; }

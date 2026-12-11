@@ -3,6 +3,7 @@ import { h, mount } from '../ui/dom.js';
 import { tenant, SUBJECT_LABEL } from '../config/tenant.js';
 import { CONDITIONS, rustyTopics, saveState, streakDays } from '../game/state.js';
 import { loadContent } from '../content/loader.js';
+import { hashPin } from '../backend/index.js';
 
 let unlocked = false;
 
@@ -11,24 +12,51 @@ export function parentScreen(app) {
   return dashboard(app);
 }
 
-function pinGate(app) {
-  const { root, state } = app;
-  const creating = !state.pin;
+async function pinGate(app) {
+  const { root, backend } = app;
+  const saved = await backend.getPinHash();
+  const creating = !saved;
   const input = h('input', { type: 'password', inputmode: 'numeric', maxlength: 4, pattern: '[0-9]*', class: 'pin', autocomplete: 'off', 'aria-label': 'PIN 4 angka' });
   const msg = h('p', { class: 'feedback', role: 'status' });
   const go = async () => {
     const v = input.value.trim();
     if (!/^\d{4}$/.test(v)) return (msg.textContent = 'PIN harus 4 angka.');
-    if (creating) {
-      state.pin = v;
-      await saveState(app.storage, state);
-    } else if (v !== state.pin) {
+    const hash = await hashPin(app.user.uid, v);
+    if (creating) await backend.setPinHash(hash);
+    else if (hash !== saved) {
       input.value = '';
       return (msg.textContent = 'PIN salah.');
     }
     unlocked = true;
     dashboard(app);
   };
+  input.addEventListener('keydown', (e) => e.key === 'Enter' && go());
+
+  // Lupa PIN: hanya untuk akun Google. Orang tua masuk ulang, lalu membuat PIN baru.
+  const forgot =
+    !creating && backend.needsAuth
+      ? h(
+          'button',
+          {
+            class: 'link-small',
+            onclick: async () => {
+              try {
+                const u = await backend.signIn();
+                if (u.uid !== app.user.uid) {
+                  msg.textContent = 'Akun Google berbeda. Masuk dengan akun yang sama.';
+                  return;
+                }
+                await backend.setPinHash(null);
+                pinGate(app);
+              } catch (e) {
+                msg.textContent = `Gagal: ${e?.message || e}`;
+              }
+            },
+          },
+          'Lupa PIN? Masuk ulang dengan Google'
+        )
+      : null;
+
   mount(
     root,
     h(
@@ -36,10 +64,11 @@ function pinGate(app) {
       { class: 'screen center' },
       h('button', { class: 'back', onclick: () => app.go('home') }, '← Kembali'),
       h('h2', {}, creating ? 'Buat PIN orang tua' : 'Halaman orang tua'),
-      h('p', { class: 'muted' }, creating ? 'PIN 4 angka ini mengunci laporan dan pengaturan dari anak.' : 'Masukkan PIN 4 angka.'),
+      h('p', { class: 'muted' }, creating ? 'PIN 4 angka ini berlaku di semua perangkat yang masuk dengan akun ini.' : 'Masukkan PIN 4 angka.'),
       input,
       h('button', { class: 'btn primary', onclick: go }, creating ? 'Simpan PIN' : 'Buka'),
-      msg
+      msg,
+      forgot
     )
   );
   input.focus();
@@ -137,7 +166,7 @@ function dashboard(app) {
 
   const report = () => ({
     dibuat: new Date().toISOString(),
-    pemain: tenant.playerName,
+    pemain: app.profile.name,
     catatan: observations,
     sesi7Hari: week.length,
     rataMenitSesi: avgMin(week),
@@ -167,6 +196,14 @@ function dashboard(app) {
     },
   });
   const alertBox = h('p', { class: 'feedback', role: 'status' });
+  const newName = h('input', { class: 'text-input', placeholder: 'Nama panggilan anak', maxlength: 20 });
+  const addProfile = async () => {
+    const name = newName.value.trim();
+    if (!name) return;
+    await app.backend.createProfile(name);
+    app.profiles = await app.backend.listProfiles();
+    dashboard(app);
+  };
 
   mount(
     root,
@@ -174,7 +211,7 @@ function dashboard(app) {
       'section',
       { class: 'screen parent' },
       h('button', { class: 'back', onclick: () => ((unlocked = false), app.go('home')) }, '← Kunci & kembali'),
-      h('h2', {}, `Laporan ${tenant.playerName}`),
+      h('h2', {}, `Laporan ${app.profile.name}`),
 
       h('div', { class: 'kpis' },
         kpi('Sesi 7 hari', week.length, prevWeek.length ? `minggu lalu ${prevWeek.length}` : ''),
@@ -225,7 +262,7 @@ function dashboard(app) {
         class: 'btn',
         onclick: async () => {
           contentMsg.textContent = 'Memuat dari Google Sheet...';
-          const res = await loadContent(app.storage, { force: true });
+          const res = await loadContent(app.device, { force: true });
           app.bank = res.bank;
           app.contentSource = res.source;
           const n = Object.values(res.bank).reduce((k, l) => k + l.length, 0);
@@ -236,21 +273,29 @@ function dashboard(app) {
       h('h3', {}, 'Data & backup'),
       h('p', { class: 'muted small' }, 'Progres tersimpan di HP ini saja. Buat backup secara berkala.'),
       h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: async () => download(`backup-${tenant.id}-${new Date().toISOString().slice(0, 10)}.json`, await app.storage.exportAll()) }, 'Unduh backup'),
+        h('button', { class: 'btn', onclick: async () => download(`backup-${tenant.id}-${app.profile.name}-${new Date().toISOString().slice(0, 10)}.json`, await app.storage.exportAll()) }, 'Unduh backup'),
         h('button', { class: 'btn', onclick: () => fileIn.click() }, 'Pulihkan backup'),
         h('button', { class: 'btn', onclick: () => download(`laporan-${tenant.id}-${new Date().toISOString().slice(0, 10)}.json`, report()) }, 'Unduh laporan')
       ),
       fileIn,
       alertBox,
-      h('button', {
-        class: 'btn ghost small',
-        onclick: async () => {
-          state.pin = null;
-          unlocked = false;
-          await saveState(app.storage, state);
-          pinGate(app);
-        },
-      }, 'Ganti PIN')
+      h('h3', {}, 'Profil anak'),
+      h('ul', { class: 'plain' }, app.profiles.map((p) => h('li', {}, p.name, p.id === app.profile.id ? h('span', { class: 'muted' }, ' (sedang dibuka)') : [' · ', h('button', { class: 'link-small', onclick: () => ((unlocked = false), app.selectProfile(p.id)) }, 'buka')]))),
+      h('div', { class: 'row' }, newName, h('button', { class: 'btn small', onclick: addProfile }, 'Tambah profil')),
+
+      h('h3', {}, 'Akun'),
+      h('p', { class: 'muted small' }, app.backend.needsAuth ? `Masuk sebagai ${app.user.email}. Data tersimpan di cloud dan bisa dibuka dari perangkat lain dengan akun yang sama.` : 'Mode lokal: data hanya tersimpan di perangkat ini.'),
+      h('div', { class: 'row' },
+        h('button', {
+          class: 'btn ghost small',
+          onclick: async () => {
+            await app.backend.setPinHash(null);
+            unlocked = false;
+            pinGate(app);
+          },
+        }, 'Ganti PIN'),
+        app.backend.needsAuth ? h('button', { class: 'btn ghost small', onclick: () => ((unlocked = false), app.signOut()) }, 'Keluar dari akun') : null
+      )
     )
   );
 }

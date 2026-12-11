@@ -48,6 +48,15 @@ content-template/       CSV untuk diimpor ke Google Sheet
 - Tanpa gacha atau pembelian dalam game; kostum didapat dari usaha.
 - Teks matan diketik dan dicek orang tua dari kitab sekolah, tidak dibuat oleh AI.
 
-## Rencana MVP 2
+## Akun & profil (Firebase)
 
-Aktifkan `src/storage/firebase.js` (login Google orang tua, beberapa profil anak, sinkron antar HP). Bagian lain tidak perlu diubah.
+Dengan `VITE_STORAGE=firebase`, orang tua masuk dengan Google sekali per perangkat. Satu akun bisa punya beberapa profil anak; progres dan PIN tersimpan di Firestore sehingga bisa dibuka dari perangkat mana saja. Data versi lama di HP otomatis dipindahkan ke profil pertama.
+
+Setup sekali (pakai akun Google proyek):
+
+1. [console.firebase.google.com](https://console.firebase.google.com) → Add project (Analytics boleh dimatikan).
+2. Authentication → Get started → Sign-in method → **Google** → Enable. Lalu Settings → Authorized domains → tambahkan domain Vercel (mis. `detektif-ceya.vercel.app`).
+3. Firestore Database → Create database → lokasi `asia-southeast2 (Jakarta)` → production mode. Tab **Rules** → tempel isi `firestore.rules` → Publish.
+4. Project settings → Your apps → Web (`</>`) → Register → salin `apiKey`, `authDomain`, `projectId`, `appId` ke `VITE_FIREBASE_*`.
+
+Struktur data: `tenants/{tenantId}/users/{uid}/profiles/{profilId}`, jadi satu project Firebase bisa dipakai banyak tenant. Paket gratis (Spark) sudah cukup untuk pemakaian keluarga.

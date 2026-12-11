@@ -6,7 +6,7 @@ import { chapter1 } from '../story/chapter1.js';
 import { pickQuestions, isCorrect } from '../questions/pick.js';
 import { CONDITIONS, adapt, recordAnswer, finishSession, saveState, rustyTopics } from '../game/state.js';
 
-const fill = (text) => text.replaceAll('{nama}', tenant.playerName);
+
 
 export async function sessionScreen(app, params = {}) {
   const { root, state } = app;
@@ -16,6 +16,7 @@ export async function sessionScreen(app, params = {}) {
   const startedAt = Date.now();
   const log = { answered: 0, correct: 0, distracted: 0 };
   const sessionNo = state.sessions.length + 1;
+  const fill = (text) => text.replaceAll('{nama}', app.profile?.name || tenant.playerName);
 
   // ---------- 1. cerita pembuka ----------
   for (const line of plan.intro) await dialog(root, plan.title, fill(line));

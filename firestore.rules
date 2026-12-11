@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Salin isi file ini ke Firebase Console > Firestore Database > Rules > Publish.
+// Setiap orang tua hanya bisa membaca dan menulis datanya sendiri.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tenants/{tenantId}/users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /profiles/{profileId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}

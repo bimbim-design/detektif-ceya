@@ -26,7 +26,7 @@ export function homeScreen(app) {
     h(
       'section',
       { class: 'screen home' },
-      h('header', { class: 'home-head' }, h('div', {}, h('p', { class: 'eyebrow' }, tenant.appName), h('h1', {}, `Detektif ${tenant.playerName}`)), h('span', { class: 'badge' }, condition.name)),
+      h('header', { class: 'home-head' }, h('div', {}, h('p', { class: 'eyebrow' }, tenant.appName), h('h1', {}, `Detektif ${app.profile.name}`)), h('div', { class: 'head-right' }, h('span', { class: 'badge' }, condition.name), app.profiles.length > 1 ? h('button', { class: 'link-small', onclick: () => app.go('profiles') }, 'Ganti profil') : null)),
       h('div', { class: 'hero' }, h('div', { class: 'avatar', html: avatarSvg(state.equipped, 150) }), h(
         'ul',
         { class: 'stats' },

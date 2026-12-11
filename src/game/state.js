@@ -16,7 +16,6 @@ const RUST_DAYS = 3;
 const blank = () => ({
   version: 1,
   settings: { ...defaultSettings },
-  pin: null,
   chapterId: 'ch1',
   sessionIndex: 0,
   clues: [],
@@ -119,7 +118,7 @@ export function adapt(s, subject, streak) {
 
 export function recordAnswer(s, a) {
   s.history.push(a);
-  if (s.history.length > 3000) s.history = s.history.slice(-3000);
+  if (s.history.length > 1500) s.history = s.history.slice(-1500); // batas ukuran dokumen cloud
   if (!a.skipped) {
     const key = topicKey(a.subject, a.topic);
     const wasRusty = s.lastPracticed[key] && (Date.now() - Date.parse(s.lastPracticed[key])) / 864e5 >= RUST_DAYS;
