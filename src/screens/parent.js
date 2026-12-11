@@ -64,7 +64,7 @@ async function pinGate(app) {
       { class: 'screen center' },
       h('button', { class: 'back', onclick: () => app.go('home') }, '← Kembali'),
       h('h2', {}, creating ? 'Buat PIN orang tua' : 'Halaman orang tua'),
-      h('p', { class: 'muted' }, creating ? 'PIN 4 angka ini berlaku di semua perangkat yang masuk dengan akun ini.' : 'Masukkan PIN 4 angka.'),
+      h('p', { class: 'muted' }, creating ? (backend.needsAuth ? 'PIN 4 angka ini berlaku di semua perangkat yang masuk dengan akun ini.' : 'PIN 4 angka ini mengunci laporan dan pengaturan dari anak.') : 'Masukkan PIN 4 angka.'),
       input,
       h('button', { class: 'btn primary', onclick: go }, creating ? 'Simpan PIN' : 'Buka'),
       msg,
