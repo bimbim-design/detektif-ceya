@@ -124,6 +124,9 @@ async function migrateLegacy(app) {
 
 function showError(root, err, app) {
   console.error(err);
+  if (err?.code === 'permission-denied' || /insufficient permissions/i.test(err?.message || '')) {
+    err = new Error('Database menolak akses. Cek Firestore → Rules sudah ditempel dan di-Publish sesuai firestore.rules.');
+  }
   mount(
     root,
     h(
