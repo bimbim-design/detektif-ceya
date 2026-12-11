@@ -1,0 +1,145 @@
+// State permainan + aturan progres (level adaptif, stat, karat, tangga kondisi).
+// Semua simpan/muat lewat storage adapter.
+
+import { defaultSettings, tenant } from '../config/tenant.js';
+import { ITEMS, isUnlocked, itemById } from './items.js';
+import { today } from '../ui/dom.js';
+
+export const CONDITIONS = [
+  { id: 'rumah', name: 'Rumah', desc: 'Petunjuk lengkap, tanpa batas waktu', hints: 'auto', timer: false, distraction: false, examMode: false },
+  { id: 'perpustakaan', name: 'Perpustakaan', desc: 'Petunjuk dikurangi, ada gangguan kecil', hints: 'button', timer: false, distraction: true, examMode: false },
+  { id: 'kelas', name: 'Kelas', desc: 'Tanpa petunjuk, ada batas waktu longgar', hints: 'none', timer: true, distraction: true, examMode: false },
+  { id: 'ujian', name: 'Misi Ujian', desc: 'Seperti lembar soal: hasil dilihat di akhir', hints: 'none', timer: true, distraction: false, examMode: true },
+];
+
+const RUST_DAYS = 3;
+const blank = () => ({
+  version: 1,
+  settings: { ...defaultSettings },
+  pin: null,
+  chapterId: 'ch1',
+  sessionIndex: 0,
+  clues: [],
+  chaptersDone: [],
+  ladder: 0,
+  levels: Object.fromEntries(tenant.subjects.map((s) => [s, 1])),
+  history: [],
+  sessions: [],
+  lastPracticed: {},
+  rustCleaned: 0,
+  jurus: { napas: 0, lewati: 0, pecah: 0 },
+  equipped: { baju: 'gamis-lavender', kerudung: 'kerudung-pink', kacamata: null, sepatu: 'sepatu-putih', tas: null },
+  playDays: [],
+});
+
+export async function loadState(storage) {
+  const saved = await storage.load('state');
+  const s = { ...blank(), ...(saved || {}) };
+  s.settings = { ...defaultSettings, ...(s.settings || {}) };
+  for (const subj of tenant.subjects) if (!s.levels[subj]) s.levels[subj] = 1;
+  return s;
+}
+
+export const saveState = (storage, s) => storage.save('state', s);
+
+// ---------- turunan ----------
+
+export function sessionsToday(s) {
+  return s.sessions.filter((x) => x.date === today() && x.completed).length;
+}
+
+export function streakDays(s) {
+  const days = new Set(s.playDays);
+  let n = 0;
+  const d = new Date();
+  while (days.has(d.toISOString().slice(0, 10))) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+export function progressSummary(s) {
+  return {
+    sessionsCompleted: s.sessions.filter((x) => x.completed).length,
+    streakDays: streakDays(s),
+    rustCleaned: s.rustCleaned,
+    chaptersDone: s.chaptersDone,
+  };
+}
+
+export function unlockedItems(s) {
+  const p = progressSummary(s);
+  return ITEMS.filter((i) => isUnlocked(i, p));
+}
+
+const statLevel = (points) => 1 + Math.floor(Math.sqrt(Math.max(0, points)));
+
+export function stats(s) {
+  const h = s.history.filter((a) => !a.skipped);
+  const correct = (subj) => h.filter((a) => a.subject === subj && a.correct).length;
+  const base = {
+    fokus: statLevel(s.sessions.filter((x) => x.completed).length * 2),
+    ketelitian: statLevel(h.filter((a) => a.correct && a.ms >= 2500).length / 2),
+    hitung: statLevel(correct('matematika') / 2),
+    bahasa: statLevel(correct('bahasa_arab') / 2),
+    hafalan: statLevel(correct('mutun') / 2),
+  };
+  const bonus = {};
+  for (const id of Object.values(s.equipped)) {
+    const it = id && itemById(id);
+    if (!it) continue;
+    for (const [k, v] of Object.entries(it.bonus)) bonus[k] = (bonus[k] || 0) + v;
+  }
+  return Object.fromEntries(Object.entries(base).map(([k, v]) => [k, { base: v, bonus: bonus[k] || 0 }]));
+}
+
+const topicKey = (subject, topic) => `${subject}::${topic}`;
+
+export function rustyTopics(s) {
+  const now = Date.now();
+  return Object.entries(s.lastPracticed)
+    .filter(([, iso]) => (now - Date.parse(iso)) / 864e5 >= RUST_DAYS)
+    .map(([key, iso]) => {
+      const [subject, topic] = key.split('::');
+      return { subject, topic, since: iso };
+    });
+}
+
+// ---------- perubahan state ----------
+
+/** Level adaptif per mapel: naik setelah 4 benar beruntun, turun setelah 2 salah beruntun. */
+export function adapt(s, subject, streak) {
+  const { minLevel, maxLevel } = s.settings;
+  const cur = s.levels[subject] || 1;
+  if (streak >= 4) s.levels[subject] = Math.min(maxLevel, cur + 1);
+  if (streak <= -2) s.levels[subject] = Math.max(minLevel, cur - 1);
+  s.levels[subject] = Math.min(maxLevel, Math.max(minLevel, s.levels[subject]));
+}
+
+export function recordAnswer(s, a) {
+  s.history.push(a);
+  if (s.history.length > 3000) s.history = s.history.slice(-3000);
+  if (!a.skipped) {
+    const key = topicKey(a.subject, a.topic);
+    const wasRusty = s.lastPracticed[key] && (Date.now() - Date.parse(s.lastPracticed[key])) / 864e5 >= RUST_DAYS;
+    if (wasRusty && a.correct) s.rustCleaned += 1;
+    s.lastPracticed[key] = new Date().toISOString();
+  }
+}
+
+/** Tangga kondisi naik jika 2 sesi terakhir di kondisi sekarang akurasinya >= 80%. */
+export function maybeClimbLadder(s) {
+  const recent = s.sessions.filter((x) => x.completed && x.condition === CONDITIONS[s.ladder].id).slice(-2);
+  if (recent.length === 2 && recent.every((x) => x.accuracy >= 0.8) && s.ladder < CONDITIONS.length - 1) {
+    s.ladder += 1;
+    return true;
+  }
+  return false;
+}
+
+export function finishSession(s, summary) {
+  s.sessions.push(summary);
+  if (!s.playDays.includes(summary.date)) s.playDays.push(summary.date);
+  return maybeClimbLadder(s);
+}

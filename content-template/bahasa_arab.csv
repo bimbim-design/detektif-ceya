@@ -1,0 +1,13 @@
+id,level,tipe,topik,pertanyaan,jawaban,pilihan,petunjuk,aktif
+ar-001,1,pilihan,Benda di sekolah,Apa arti كِتَابٌ ?,buku,pena|pintu|meja,Benda yang kamu baca setiap hari,ya
+ar-002,1,pilihan,Benda di sekolah,Apa arti قَلَمٌ ?,pena,buku|tas|kursi,Dipakai untuk menulis,ya
+ar-003,1,pilihan,Benda di sekolah,Apa arti بَابٌ ?,pintu,jendela|lantai|atap,Kita lewat sini untuk masuk kelas,ya
+ar-004,1,pilihan,Tempat,Apa arti بَيْتٌ ?,rumah,sekolah|masjid|pasar,Tempat tinggal keluarga,ya
+ar-005,2,pilihan,Tempat,Apa arti مَدْرَسَةٌ ?,sekolah,rumah|kebun|toko,Tempat belajar bersama ustadzah,ya
+ar-006,2,pilihan,Tempat,Apa arti مَسْجِدٌ ?,masjid,rumah|sekolah|jalan,Tempat shalat berjamaah,ya
+ar-007,2,pilihan,Alam,Apa arti شَمْسٌ ?,matahari,bulan|bintang|awan,Bersinar di siang hari,ya
+ar-008,2,pilihan,Alam,Apa arti قَمَرٌ ?,bulan,matahari|langit|hujan,Bersinar di malam hari,ya
+ar-009,1,pilihan,Angka,Bahasa Arab untuk angka 1 adalah ...,وَاحِدٌ,اِثْنَانِ|ثَلَاثَةٌ|أَرْبَعَةٌ,Angka paling kecil,ya
+ar-010,1,pilihan,Angka,Bahasa Arab untuk angka 2 adalah ...,اِثْنَانِ,وَاحِدٌ|ثَلَاثَةٌ|خَمْسَةٌ,Satu tambah satu,ya
+ar-011,3,susun,Kalimat pendek,Susun jadi kalimat: Ini buku,هٰذَا|كِتَابٌ,,Mulai dari kata 'ini',ya
+ar-012,3,susun,Kalimat pendek,Susun jadi kalimat: Ini pena,هٰذَا|قَلَمٌ,,Mulai dari kata 'ini',ya

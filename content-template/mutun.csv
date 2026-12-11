@@ -1,0 +1,184 @@
+id,level,tipe,topik,pertanyaan,jawaban,pilihan,petunjuk,aktif
+tf-01-a,1,pilihan,Mukadimah,Bait 1: lanjutkan → يقول راجي رحمة الغفور ...,دوما سليمان هو الجمزوري,عن شيخنا الميهى ذي الكمال|محمد وآله ومن تلا|في النون والتنوين والمدود,Ingat bab Mukadimah,ya
+tf-01-b,2,susun,Mukadimah,Susun bait 1 dengan urutan yang benar,يقول راجي|رحمة الغفور|دوما سليمان|هو الجمزوري,,Mulai dari kata pertama: يقول,ya
+tf-01-c,3,lengkapi,Mukadimah,Bait 1: يقول راجي رحمة الغفور ... دوما سليمان هو ___,الجمزوري,بدونه|بالمثل|سبب,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-02-a,1,pilihan,Mukadimah,Bait 2: lanjutkan → الحمد لله مصليا على ...,محمد وآله ومن تلا,دوما سليمان هو الجمزوري|في النون والتنوين والمدود|والأجر والقبول والثوابا,Ingat bab Mukadimah,ya
+tf-02-b,2,susun,Mukadimah,Susun bait 2 dengan urutan yang benar,الحمد لله|مصليا على|محمد وآله|ومن تلا,,Mulai dari kata pertama: الحمد,ya
+tf-02-c,3,lengkapi,Mukadimah,Bait 2: الحمد لله مصليا على ... ___ وآله ومن تلا,محمد,إذا|عندهم|للكرم,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-03-a,1,pilihan,Mukadimah,Bait 3: lanjutkan → وبعد: هذا النظم للمريد ...,في النون والتنوين والمدود,دوما سليمان هو الجمزوري|محمد وآله ومن تلا|عن شيخنا الميهى ذي الكمال,Ingat bab Mukadimah,ya
+tf-03-b,2,susun,Mukadimah,Susun bait 3 dengan urutan yang benar,وبعد: هذا|النظم للمريد|في النون|والتنوين والمدود,,Mulai dari kata pertama: وبعد:,ya
+tf-03-c,3,lengkapi,Mukadimah,Bait 3: وبعد: هذا النظم للمريد ... في النون ___ والمدود,والتنوين,بدل|وسم|ضمنتها,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-04-a,1,pilihan,Mukadimah,Bait 4: lanjutkan → سميته بتحفة الأطفال ...,عن شيخنا الميهى ذي الكمال,والأجر والقبول والثوابا|دوما سليمان هو الجمزوري|في النون والتنوين والمدود,Ingat bab Mukadimah,ya
+tf-04-b,2,susun,Mukadimah,Susun bait 4 dengan urutan yang benar,سميته|بتحفة الأطفال|عن شيخنا|الميهى ذي الكمال,,Mulai dari kata pertama: سميته,ya
+tf-04-c,3,lengkapi,Mukadimah,Bait 4: سميته بتحفة الأطفال ... عن شيخنا ___ ذي الكمال,الميهى,واللام|فلتعرف|فالمثلان,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-05-a,1,pilihan,Mukadimah,Bait 5: lanjutkan → أرجو به أن ينفع الطلابا ...,والأجر والقبول والثوابا,دوما سليمان هو الجمزوري|في النون والتنوين والمدود|محمد وآله ومن تلا,Ingat bab Mukadimah,ya
+tf-05-b,2,susun,Mukadimah,Susun bait 5 dengan urutan yang benar,أرجو به|أن ينفع الطلابا|والأجر|والقبول والثوابا,,Mulai dari kata pertama: أرجو,ya
+tf-05-c,3,lengkapi,Mukadimah,Bait 5: أرجو به أن ينفع الطلابا ... والأجر والقبول ___,والثوابا,بالمثل|محمد|لذي,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-06-a,1,pilihan,Nun sukun dan tanwin,Bait 6: lanjutkan → للنون إن تسكن وللتنوين ...,أربع أحكام فخذ تبييني,في كلم هذا البيت قد ضمنتها|في يرملون عندهم قد ثبتت|تدغم كدنيا ثم صنوان تلا,Ingat bab Nun sukun dan tanwin,ya
+tf-06-b,2,susun,Nun sukun dan tanwin,Susun bait 6 dengan urutan yang benar,للنون إن|تسكن وللتنوين|أربع أحكام|فخذ تبييني,,Mulai dari kata pertama: للنون,ya
+tf-06-c,3,lengkapi,Nun sukun dan tanwin,Bait 6: للنون إن تسكن وللتنوين ... أربع أحكام فخذ ___,تبييني,فقط|صنوان|الحروف,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-07-a,1,pilihan,Nun sukun dan tanwin,Bait 7: lanjutkan → فالأول الإظهار قبل أحرف ...,للحلق ست رتبت فلتعرف,مهملتان ثم غين خاء|تدغم كدنيا ثم صنوان تلا|في يرملون عندهم قد ثبتت,Ingat bab Nun sukun dan tanwin,ya
+tf-07-b,2,susun,Nun sukun dan tanwin,Susun bait 7 dengan urutan yang benar,فالأول الإظهار|قبل أحرف|للحلق ست|رتبت فلتعرف,,Mulai dari kata pertama: فالأول,ya
+tf-07-c,3,lengkapi,Nun sukun dan tanwin,Bait 7: فالأول الإظهار قبل أحرف ... للحلق ست رتبت ___,فلتعرف,يتقنها|إدغاما|تدغم,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-08-a,1,pilihan,Nun sukun dan tanwin,Bait 8: lanjutkan → همز فهاء ثم عين حاء ...,مهملتان ثم غين خاء,فيه بغنة بينمو علما|في اللام والرا ثم كررنه|للحلق ست رتبت فلتعرف,Ingat bab Nun sukun dan tanwin,ya
+tf-08-b,2,susun,Nun sukun dan tanwin,Susun bait 8 dengan urutan yang benar,همز فهاء|ثم عين حاء|مهملتان ثم|غين خاء,,Mulai dari kata pertama: همز,ya
+tf-08-c,3,lengkapi,Nun sukun dan tanwin,Bait 8: همز فهاء ثم عين حاء ... ___ ثم غين خاء,مهملتان,والثوابا|يدغما|طيبا,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-09-a,1,pilihan,Nun sukun dan tanwin,Bait 9: lanjutkan → والثان إدغام بستة أتت ...,في يرملون عندهم قد ثبتت,دم طيبا زد في تقى ضع ظالما|أربع أحكام فخذ تبييني|فيه بغنة بينمو علما,Ingat bab Nun sukun dan tanwin,ya
+tf-09-b,2,susun,Nun sukun dan tanwin,Susun bait 9 dengan urutan yang benar,والثان إدغام|بستة أتت|في يرملون|عندهم قد ثبتت,,Mulai dari kata pertama: والثان,ya
+tf-09-c,3,lengkapi,Nun sukun dan tanwin,Bait 9: والثان إدغام بستة أتت ... في ___ عندهم قد ثبتت,يرملون,تبييني|كلم|وسمها,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-10-a,1,pilihan,Nun sukun dan tanwin,Bait 10: lanjutkan → لكنها قسمان قسم يدغما ...,فيه بغنة بينمو علما,ميما بغنة مع الإخفاء|في اللام والرا ثم كررنه|من الحروف واجب للفاضل,Ingat bab Nun sukun dan tanwin,ya
+tf-10-b,2,susun,Nun sukun dan tanwin,Susun bait 10 dengan urutan yang benar,لكنها قسمان|قسم يدغما|فيه بغنة|بينمو علما,,Mulai dari kata pertama: لكنها,ya
+tf-10-c,3,lengkapi,Nun sukun dan tanwin,Bait 10: لكنها قسمان قسم يدغما ... فيه بغنة ___ علما,بينمو,للقراء|حرف|سكون,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-11-a,1,pilihan,Nun sukun dan tanwin,Bait 11: lanjutkan → إلا إذا كانا بكلمة فلا ...,تدغم كدنيا ثم صنوان تلا,فيه بغنة بينمو علما|في يرملون عندهم قد ثبتت|مهملتان ثم غين خاء,Ingat bab Nun sukun dan tanwin,ya
+tf-11-b,2,susun,Nun sukun dan tanwin,Susun bait 11 dengan urutan yang benar,إلا إذا|كانا بكلمة فلا|تدغم كدنيا|ثم صنوان تلا,,Mulai dari kata pertama: إلا,ya
+tf-11-c,3,lengkapi,Nun sukun dan tanwin,Bait 11: إلا إذا كانا بكلمة فلا ... تدغم ___ ثم صنوان تلا,كدنيا,والأجر|لمن|سوء,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-12-a,1,pilihan,Nun sukun dan tanwin,Bait 12: lanjutkan → والثان إدغام بغير غنه ...,في اللام والرا ثم كررنه,دم طيبا زد في تقى ضع ظالما|فيه بغنة بينمو علما|من الحروف واجب للفاضل,Ingat bab Nun sukun dan tanwin,ya
+tf-12-b,2,susun,Nun sukun dan tanwin,Susun bait 12 dengan urutan yang benar,والثان إدغام|بغير غنه|في اللام|والرا ثم كررنه,,Mulai dari kata pertama: والثان,ya
+tf-12-c,3,lengkapi,Nun sukun dan tanwin,Bait 12: والثان إدغام بغير غنه ... في ___ والرا ثم كررنه,اللام,وجهين|حرفان|بغنة,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-13-a,1,pilihan,Nun sukun dan tanwin,Bait 13: lanjutkan → والثالث الإقلاب عند الباء ...,ميما بغنة مع الإخفاء,فيه بغنة بينمو علما|للحلق ست رتبت فلتعرف|في كلم هذا البيت قد ضمنتها,Ingat bab Nun sukun dan tanwin,ya
+tf-13-b,2,susun,Nun sukun dan tanwin,Susun bait 13 dengan urutan yang benar,والثالث الإقلاب|عند الباء|ميما بغنة|مع الإخفاء,,Mulai dari kata pertama: والثالث,ya
+tf-13-c,3,lengkapi,Nun sukun dan tanwin,Bait 13: والثالث الإقلاب عند الباء ... ميما بغنة مع ___,الإخفاء,فيهما|فقط|فخذ,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-14-a,1,pilihan,Nun sukun dan tanwin,Bait 14: lanjutkan → والرابع الإخفاء عند الفاضل ...,من الحروف واجب للفاضل,تدغم كدنيا ثم صنوان تلا|مهملتان ثم غين خاء|ميما بغنة مع الإخفاء,Ingat bab Nun sukun dan tanwin,ya
+tf-14-b,2,susun,Nun sukun dan tanwin,Susun bait 14 dengan urutan yang benar,والرابع الإخفاء|عند الفاضل|من الحروف|واجب للفاضل,,Mulai dari kata pertama: والرابع,ya
+tf-14-c,3,lengkapi,Nun sukun dan tanwin,Bait 14: والرابع الإخفاء عند الفاضل ... من ___ واجب للفاضل,الحروف,فقط|وسمه|وعشرة,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-15-a,1,pilihan,Nun sukun dan tanwin,Bait 15: lanjutkan → في خمسة من بعد عشر رمزها ...,في كلم هذا البيت قد ضمنتها,للحلق ست رتبت فلتعرف|من الحروف واجب للفاضل|تدغم كدنيا ثم صنوان تلا,Ingat bab Nun sukun dan tanwin,ya
+tf-15-b,2,susun,Nun sukun dan tanwin,Susun bait 15 dengan urutan yang benar,في خمسة من|بعد عشر رمزها|في كلم هذا|البيت قد ضمنتها,,Mulai dari kata pertama: في,ya
+tf-15-c,3,lengkapi,Nun sukun dan tanwin,Bait 15: في خمسة من بعد عشر رمزها ... في كلم هذا البيت قد ___,ضمنتها,وجهين|البيت|الحجا,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-16-a,1,pilihan,Nun sukun dan tanwin,Bait 16: lanjutkan → صف ذا ثنا كم جاد شخص قد سما ...,دم طيبا زد في تقى ضع ظالما,في كلم هذا البيت قد ضمنتها|ميما بغنة مع الإخفاء|من الحروف واجب للفاضل,Ingat bab Nun sukun dan tanwin,ya
+tf-16-b,2,susun,Nun sukun dan tanwin,Susun bait 16 dengan urutan yang benar,صف ذا ثنا كم|جاد شخص قد سما|دم طيبا زد|في تقى ضع ظالما,,Mulai dari kata pertama: صف,ya
+tf-16-c,3,lengkapi,Nun sukun dan tanwin,Bait 16: صف ذا ثنا كم جاد شخص قد سما ... دم طيبا زد في تقى ضع ___,ظالما,بدل|ضمنتها|هذا,Ucapkan baitnya pelan-pelan dari awal,ya
+tf-17-a,1,pilihan,Nun dan mim bertasydid,Bait 17: lanjutkan → وغن ميما ثم نونا شددا ...,وسم كلا حرف غنة بدا,في مخرج دون الصفات حققا|بدل كآمنوا وإيمانا خذا|كل بكلمة وهذا المنفصل,Ingat bab Nun dan mim bertasydid,tidak
+tf-17-b,2,susun,Nun dan mim bertasydid,Susun bait 17 dengan urutan yang benar,وغن ميما|ثم نونا شددا|وسم كلا|حرف غنة بدا,,Mulai dari kata pertama: وغن,tidak
+tf-17-c,3,lengkapi,Nun dan mim bertasydid,Bait 17: وغن ميما ثم نونا شددا ... ___ كلا حرف غنة بدا,وسم,طيبا|بينمو|كآمنوا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-18-a,1,pilihan,Mim sukun,Bait 18: lanjutkan → والميم إن تسكن تجي قبل الهجا ...,لا ألف لينة لذي الحجا,وسم إدغاما صغيرا يا فتى|من أحرف وسمها شفويه|وسمه الشفوي للقراء,Ingat bab Mim sukun,tidak
+tf-18-b,2,susun,Mim sukun,Susun bait 18 dengan urutan yang benar,والميم إن تسكن|تجي قبل الهجا|لا ألف|لينة لذي الحجا,,Mulai dari kata pertama: والميم,tidak
+tf-18-c,3,lengkapi,Mim sukun,Bait 18: والميم إن تسكن تجي قبل الهجا ... لا ألف لينة لذي ___,الحجا,الجمزوري|والرا|وعشرة,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-19-a,1,pilihan,Mim sukun,Bait 19: lanjutkan → أحكامها ثلاثة لمن ضبط ...,إخفاء ادغام وإظهار فقط,وسم إدغاما صغيرا يا فتى|لا ألف لينة لذي الحجا|وسمه الشفوي للقراء,Ingat bab Mim sukun,tidak
+tf-19-b,2,susun,Mim sukun,Susun bait 19 dengan urutan yang benar,أحكامها ثلاثة|لمن ضبط|إخفاء ادغام|وإظهار فقط,,Mulai dari kata pertama: أحكامها,tidak
+tf-19-c,3,lengkapi,Mim sukun,Bait 19: أحكامها ثلاثة لمن ضبط ... إخفاء ادغام ___ فقط,وإظهار,مخفف|كهمز|مسجلا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-20-a,1,pilihan,Mim sukun,Bait 20: lanjutkan → فالأول الإخفاء عند الباء ...,وسمه الشفوي للقراء,لا ألف لينة لذي الحجا|من أحرف وسمها شفويه|لقربها ولاتحاد فاعرف,Ingat bab Mim sukun,tidak
+tf-20-b,2,susun,Mim sukun,Susun bait 20 dengan urutan yang benar,فالأول الإخفاء|عند الباء|وسمه|الشفوي للقراء,,Mulai dari kata pertama: فالأول,tidak
+tf-20-c,3,lengkapi,Mim sukun,Bait 20: فالأول الإخفاء عند الباء ... وسمه ___ للقراء,الشفوي,شيخنا|ظالما|اشتهر,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-21-a,1,pilihan,Mim sukun,Bait 21: lanjutkan → والثان إدغام بمثلها أتى ...,وسم إدغاما صغيرا يا فتى,إخفاء ادغام وإظهار فقط|لقربها ولاتحاد فاعرف|من أحرف وسمها شفويه,Ingat bab Mim sukun,tidak
+tf-21-b,2,susun,Mim sukun,Susun bait 21 dengan urutan yang benar,والثان إدغام|بمثلها أتى|وسم إدغاما|صغيرا يا فتى,,Mulai dari kata pertama: والثان,tidak
+tf-21-c,3,lengkapi,Mim sukun,Bait 21: والثان إدغام بمثلها أتى ... وسم ___ صغيرا يا فتى,إدغاما,والجواز|تبييني|سوء,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-22-a,1,pilihan,Mim sukun,Bait 22: lanjutkan → والثالث الإظهار في البقيه ...,من أحرف وسمها شفويه,إخفاء ادغام وإظهار فقط|وسم إدغاما صغيرا يا فتى|لقربها ولاتحاد فاعرف,Ingat bab Mim sukun,tidak
+tf-22-b,2,susun,Mim sukun,Susun bait 22 dengan urutan yang benar,والثالث الإظهار|في البقيه|من أحرف|وسمها شفويه,,Mulai dari kata pertama: والثالث,tidak
+tf-22-c,3,lengkapi,Mim sukun,Bait 22: والثالث الإظهار في البقيه ... من أحرف ___ شفويه,وسمها,والثوابا|مخرج|يلتزم,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-23-a,1,pilihan,Mim sukun,Bait 23: lanjutkan → واحذر لدى واو وفا أن تختفي ...,لقربها ولاتحاد فاعرف,وسم إدغاما صغيرا يا فتى|وسمه الشفوي للقراء|من أحرف وسمها شفويه,Ingat bab Mim sukun,tidak
+tf-23-b,2,susun,Mim sukun,Susun bait 23 dengan urutan yang benar,واحذر لدى واو|وفا أن تختفي|لقربها|ولاتحاد فاعرف,,Mulai dari kata pertama: واحذر,tidak
+tf-23-c,3,lengkapi,Mim sukun,Bait 23: واحذر لدى واو وفا أن تختفي ... لقربها ___ فاعرف,ولاتحاد,فقط|أحق|أيضا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-24-a,1,pilihan,Lam al dan lam fi'il,Bait 24: lanjutkan → للام أل حالان قبل الأحرف ...,أولاهما إظهارها فلتعرف,واللام الاخرى سمها شمسيه|وعشرة أيضا ورمزها فع|من ابغ حجك وخف عقيمه,Ingat bab Lam al dan lam fi'il,tidak
+tf-24-b,2,susun,Lam al dan lam fi'il,Susun bait 24 dengan urutan yang benar,للام أل|حالان قبل الأحرف|أولاهما|إظهارها فلتعرف,,Mulai dari kata pertama: للام,tidak
+tf-24-c,3,lengkapi,Lam al dan lam fi'il,Bait 24: للام أل حالان قبل الأحرف ... ___ إظهارها فلتعرف,أولاهما,نعم|أربعة|وذا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-25-a,1,pilihan,Lam al dan lam fi'il,Bait 25: lanjutkan → قبل اربع مع عشرة خذ علمه ...,من ابغ حجك وخف عقيمه,وعشرة أيضا ورمزها فع|في نحو قل نعم وقلنا والتقى|أولاهما إظهارها فلتعرف,Ingat bab Lam al dan lam fi'il,tidak
+tf-25-b,2,susun,Lam al dan lam fi'il,Susun bait 25 dengan urutan yang benar,قبل اربع مع|عشرة خذ علمه|من ابغ|حجك وخف عقيمه,,Mulai dari kata pertama: قبل,tidak
+tf-25-c,3,lengkapi,Lam al dan lam fi'il,Bait 25: قبل اربع مع عشرة خذ علمه ... من ابغ حجك وخف ___,عقيمه,كتعلمون|الشفوي|معه,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-26-a,1,pilihan,Lam al dan lam fi'il,Bait 26: lanjutkan → ثانيهما إدغامها في أربع ...,وعشرة أيضا ورمزها فع,دع سوء ظن زر شريفا للكرم|في نحو قل نعم وقلنا والتقى|أولاهما إظهارها فلتعرف,Ingat bab Lam al dan lam fi'il,tidak
+tf-26-b,2,susun,Lam al dan lam fi'il,Susun bait 26 dengan urutan yang benar,ثانيهما إدغامها|في أربع|وعشرة أيضا|ورمزها فع,,Mulai dari kata pertama: ثانيهما,tidak
+tf-26-c,3,lengkapi,Lam al dan lam fi'il,Bait 26: ثانيهما إدغامها في أربع ... وعشرة أيضا ___ فع,ورمزها,وسطه|أولا|غنة,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-27-a,1,pilihan,Lam al dan lam fi'il,Bait 27: lanjutkan → طب ثم صل رحما تفز ضف ذا نعم ...,دع سوء ظن زر شريفا للكرم,وعشرة أيضا ورمزها فع|في نحو قل نعم وقلنا والتقى|أولاهما إظهارها فلتعرف,Ingat bab Lam al dan lam fi'il,tidak
+tf-27-b,2,susun,Lam al dan lam fi'il,Susun bait 27 dengan urutan yang benar,طب ثم صل رحما|تفز ضف ذا نعم|دع سوء ظن|زر شريفا للكرم,,Mulai dari kata pertama: طب,tidak
+tf-27-c,3,lengkapi,Lam al dan lam fi'il,Bait 27: طب ثم صل رحما تفز ضف ذا نعم ... دع سوء ظن زر ___ للكرم,شريفا,سامع|فيهما|تناهي,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-28-a,1,pilihan,Lam al dan lam fi'il,Bait 28: lanjutkan → واللام الاولى سمها قمريه ...,واللام الاخرى سمها شمسيه,أولاهما إظهارها فلتعرف|دع سوء ظن زر شريفا للكرم|وعشرة أيضا ورمزها فع,Ingat bab Lam al dan lam fi'il,tidak
+tf-28-b,2,susun,Lam al dan lam fi'il,Susun bait 28 dengan urutan yang benar,واللام الاولى|سمها قمريه|واللام الاخرى|سمها شمسيه,,Mulai dari kata pertama: واللام,tidak
+tf-28-c,3,lengkapi,Lam al dan lam fi'il,Bait 28: واللام الاولى سمها قمريه ... ___ الاخرى سمها شمسيه,واللام,نحو|للحلق|شريفا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-29-a,1,pilihan,Lam al dan lam fi'il,Bait 29: lanjutkan → وأظهرن لام فعل مطلقا ...,في نحو قل نعم وقلنا والتقى,دع سوء ظن زر شريفا للكرم|واللام الاخرى سمها شمسيه|أولاهما إظهارها فلتعرف,Ingat bab Lam al dan lam fi'il,tidak
+tf-29-b,2,susun,Lam al dan lam fi'il,Susun bait 29 dengan urutan yang benar,وأظهرن لام|فعل مطلقا|في نحو قل|نعم وقلنا والتقى,,Mulai dari kata pertama: وأظهرن,tidak
+tf-29-c,3,lengkapi,Lam al dan lam fi'il,Bait 29: وأظهرن لام فعل مطلقا ... في نحو قل نعم وقلنا ___,والتقى,يكون|فلتعرف|شريفا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-30-a,1,pilihan,"Mitslain, mutaqaribain, mutajanisain",Bait 30: lanjutkan → إن في الصفات والمخارج اتفق ...,حرفان فالمثلان فيهما أحق,وفي الصفات اختلفا يلقبا|كل كبير وافهمنه بالمثل|أول كل فالصغير سمين,"Ingat bab Mitslain, mutaqaribain, mutajanisain",tidak
+tf-30-b,2,susun,"Mitslain, mutaqaribain, mutajanisain",Susun bait 30 dengan urutan yang benar,إن في|الصفات والمخارج اتفق|حرفان فالمثلان|فيهما أحق,,Mulai dari kata pertama: إن,tidak
+tf-30-c,3,lengkapi,"Mitslain, mutaqaribain, mutajanisain",Bait 30: إن في الصفات والمخارج اتفق ... حرفان ___ فيهما أحق,فالمثلان,الميهى|صله|قبل,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-31-a,1,pilihan,"Mitslain, mutaqaribain, mutajanisain",Bait 31: lanjutkan → وإن يكونا مخرجا تقاربا ...,وفي الصفات اختلفا يلقبا,حرفان فالمثلان فيهما أحق|في مخرج دون الصفات حققا|كل كبير وافهمنه بالمثل,"Ingat bab Mitslain, mutaqaribain, mutajanisain",tidak
+tf-31-b,2,susun,"Mitslain, mutaqaribain, mutajanisain",Susun bait 31 dengan urutan yang benar,وإن يكونا|مخرجا تقاربا|وفي الصفات|اختلفا يلقبا,,Mulai dari kata pertama: وإن,tidak
+tf-31-c,3,lengkapi,"Mitslain, mutaqaribain, mutajanisain",Bait 31: وإن يكونا مخرجا تقاربا ... وفي ___ اختلفا يلقبا,الصفات,واجب|شرط|تدغم,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-32-a,1,pilihan,"Mitslain, mutaqaribain, mutajanisain",Bait 32: lanjutkan → متقاربين أو يكونا اتفقا ...,في مخرج دون الصفات حققا,وفي الصفات اختلفا يلقبا|أول كل فالصغير سمين|حرفان فالمثلان فيهما أحق,"Ingat bab Mitslain, mutaqaribain, mutajanisain",tidak
+tf-32-b,2,susun,"Mitslain, mutaqaribain, mutajanisain",Susun bait 32 dengan urutan yang benar,متقاربين أو|يكونا اتفقا|في مخرج|دون الصفات حققا,,Mulai dari kata pertama: متقاربين,tidak
+tf-32-c,3,lengkapi,"Mitslain, mutaqaribain, mutajanisain",Bait 32: متقاربين أو يكونا اتفقا ... في مخرج دون ___ حققا,الصفات,ابغ|بمتصل|اللام,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-33-a,1,pilihan,"Mitslain, mutaqaribain, mutajanisain",Bait 33: lanjutkan → بالمتجانسين ثم إن سكن ...,أول كل فالصغير سمين,حرفان فالمثلان فيهما أحق|كل كبير وافهمنه بالمثل|وفي الصفات اختلفا يلقبا,"Ingat bab Mitslain, mutaqaribain, mutajanisain",tidak
+tf-33-b,2,susun,"Mitslain, mutaqaribain, mutajanisain",Susun bait 33 dengan urutan yang benar,بالمتجانسين ثم|إن سكن|أول كل|فالصغير سمين,,Mulai dari kata pertama: بالمتجانسين,tidak
+tf-33-c,3,lengkapi,"Mitslain, mutaqaribain, mutajanisain",Bait 33: بالمتجانسين ثم إن سكن ... أول كل ___ سمين,فالصغير,وذا|فلتعرف|فهذه,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-34-a,1,pilihan,"Mitslain, mutaqaribain, mutajanisain",Bait 34: lanjutkan → أو حرك الحرفان في كل فقل ...,كل كبير وافهمنه بالمثل,في مخرج دون الصفات حققا|أول كل فالصغير سمين|وفي الصفات اختلفا يلقبا,"Ingat bab Mitslain, mutaqaribain, mutajanisain",tidak
+tf-34-b,2,susun,"Mitslain, mutaqaribain, mutajanisain",Susun bait 34 dengan urutan yang benar,أو حرك الحرفان|في كل فقل|كل كبير|وافهمنه بالمثل,,Mulai dari kata pertama: أو,tidak
+tf-34-c,3,lengkapi,"Mitslain, mutaqaribain, mutajanisain",Bait 34: أو حرك الحرفان في كل فقل ... كل كبير ___ بالمثل,وافهمنه,فهو|النون|صغيرا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-35-a,1,pilihan,Pembagian mad,Bait 35: lanjutkan → والمد أصلي وفرعي له ...,وسم أولا طبيعيا وهو,من لفظ واي وهي في نوحيها|إن انفتاح قبل كل أعلنا|شرط وفتح قبل ألف يلتزم,Ingat bab Pembagian mad,tidak
+tf-35-b,2,susun,Pembagian mad,Susun bait 35 dengan urutan yang benar,والمد أصلي|وفرعي له|وسم أولا|طبيعيا وهو,,Mulai dari kata pertama: والمد,tidak
+tf-35-c,3,lengkapi,Pembagian mad,Bait 35: والمد أصلي وفرعي له ... وسم أولا ___ وهو,طبيعيا,الكمال|ورمزها|نعم,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-36-a,1,pilihan,Pembagian mad,Bait 36: lanjutkan → ما لا توقف له على سبب ...,ولا بدونه الحروف تجتلب,جا بعد مد فالطبيعي يكون|وسم أولا طبيعيا وهو|سبب كهمز أو سكون مسجلا,Ingat bab Pembagian mad,tidak
+tf-36-b,2,susun,Pembagian mad,Susun bait 36 dengan urutan yang benar,ما لا توقف|له على سبب|ولا بدونه|الحروف تجتلب,,Mulai dari kata pertama: ما,tidak
+tf-36-c,3,lengkapi,Pembagian mad,Bait 36: ما لا توقف له على سبب ... ولا بدونه ___ تجتلب,الحروف,ثبتت|ختام|شفويه,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-37-a,1,pilihan,Pembagian mad,Bait 37: lanjutkan → بل أي حرف غير همز أو سكون ...,جا بعد مد فالطبيعي يكون,إن انفتاح قبل كل أعلنا|ولا بدونه الحروف تجتلب|وسم أولا طبيعيا وهو,Ingat bab Pembagian mad,tidak
+tf-37-b,2,susun,Pembagian mad,Susun bait 37 dengan urutan yang benar,بل أي حرف|غير همز أو سكون|جا بعد|مد فالطبيعي يكون,,Mulai dari kata pertama: بل,tidak
+tf-37-c,3,lengkapi,Pembagian mad,Bait 37: بل أي حرف غير همز أو سكون ... جا بعد مد ___ يكون,فالطبيعي,خذا|وقفا|أحق,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-38-a,1,pilihan,Pembagian mad,Bait 38: lanjutkan → والآخر الفرعي موقوف على ...,سبب كهمز أو سكون مسجلا,ولا بدونه الحروف تجتلب|شرط وفتح قبل ألف يلتزم|وسم أولا طبيعيا وهو,Ingat bab Pembagian mad,tidak
+tf-38-b,2,susun,Pembagian mad,Susun bait 38 dengan urutan yang benar,والآخر الفرعي|موقوف على|سبب كهمز|أو سكون مسجلا,,Mulai dari kata pertama: والآخر,tidak
+tf-38-c,3,lengkapi,Pembagian mad,Bait 38: والآخر الفرعي موقوف على ... سبب كهمز أو سكون ___,مسجلا,ولاتحاد|وقفا|وحرفي,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-39-a,1,pilihan,Pembagian mad,Bait 39: lanjutkan → حروفه ثلاثة فعيها ...,من لفظ واي وهي في نوحيها,إن انفتاح قبل كل أعلنا|وسم أولا طبيعيا وهو|جا بعد مد فالطبيعي يكون,Ingat bab Pembagian mad,tidak
+tf-39-b,2,susun,Pembagian mad,Susun bait 39 dengan urutan yang benar,حروفه|ثلاثة فعيها|من لفظ واي|وهي في نوحيها,,Mulai dari kata pertama: حروفه,tidak
+tf-39-c,3,lengkapi,Pembagian mad,Bait 39: حروفه ثلاثة فعيها ... من لفظ واي وهي في ___,نوحيها,وآله|ابغ|فخذ,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-40-a,1,pilihan,Pembagian mad,Bait 40: lanjutkan → والكسر قبل اليا وقبل الواو ضم ...,شرط وفتح قبل ألف يلتزم,جا بعد مد فالطبيعي يكون|ولا بدونه الحروف تجتلب|إن انفتاح قبل كل أعلنا,Ingat bab Pembagian mad,tidak
+tf-40-b,2,susun,Pembagian mad,Susun bait 40 dengan urutan yang benar,والكسر قبل اليا|وقبل الواو ضم|شرط وفتح|قبل ألف يلتزم,,Mulai dari kata pertama: والكسر,tidak
+tf-40-c,3,lengkapi,Pembagian mad,Bait 40: والكسر قبل اليا وقبل الواو ضم ... شرط وفتح قبل ألف ___,يلتزم,وهذا|واللام|مسجلا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-41-a,1,pilihan,Pembagian mad,Bait 41: lanjutkan → واللين منها اليا وواو سكنا ...,إن انفتاح قبل كل أعلنا,ولا بدونه الحروف تجتلب|شرط وفتح قبل ألف يلتزم|سبب كهمز أو سكون مسجلا,Ingat bab Pembagian mad,tidak
+tf-41-b,2,susun,Pembagian mad,Susun bait 41 dengan urutan yang benar,واللين منها|اليا وواو سكنا|إن انفتاح|قبل كل أعلنا,,Mulai dari kata pertama: واللين,tidak
+tf-41-c,3,lengkapi,Pembagian mad,Bait 41: واللين منها اليا وواو سكنا ... إن ___ قبل كل أعلنا,انفتاح,ثبتت|واللام|كبير,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-42-a,1,pilihan,Hukum mad,Bait 42: lanjutkan → للمد أحكام ثلاثة تدوم ...,وهي الوجوب والجواز واللزوم,وصلا ووقفا بعد مد طولا|بدل كآمنوا وإيمانا خذا|كل بكلمة وهذا المنفصل,Ingat bab Hukum mad,tidak
+tf-42-b,2,susun,Hukum mad,Susun bait 42 dengan urutan yang benar,للمد أحكام|ثلاثة تدوم|وهي الوجوب|والجواز واللزوم,,Mulai dari kata pertama: للمد,tidak
+tf-42-c,3,lengkapi,Hukum mad,Bait 42: للمد أحكام ثلاثة تدوم ... وهي الوجوب ___ واللزوم,والجواز,كآمنوا|اللام|مخرج,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-43-a,1,pilihan,Hukum mad,Bait 43: lanjutkan → فواجب إن جاء همز بعد مد ...,في كلمة وذا بمتصل يعد,بدل كآمنوا وإيمانا خذا|وقفا كتعلمون نستعين|وهي الوجوب والجواز واللزوم,Ingat bab Hukum mad,tidak
+tf-43-b,2,susun,Hukum mad,Susun bait 43 dengan urutan yang benar,فواجب إن جاء|همز بعد مد|في كلمة|وذا بمتصل يعد,,Mulai dari kata pertama: فواجب,tidak
+tf-43-c,3,lengkapi,Hukum mad,Bait 43: فواجب إن جاء همز بعد مد ... في كلمة وذا ___ يعد,بمتصل,البيت|أولاهما|وجهين,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-44-a,1,pilihan,Hukum mad,Bait 44: lanjutkan → وجائز مد وقصر إن فصل ...,كل بكلمة وهذا المنفصل,بدل كآمنوا وإيمانا خذا|وقفا كتعلمون نستعين|في كلمة وذا بمتصل يعد,Ingat bab Hukum mad,tidak
+tf-44-b,2,susun,Hukum mad,Susun bait 44 dengan urutan yang benar,وجائز مد|وقصر إن فصل|كل بكلمة|وهذا المنفصل,,Mulai dari kata pertama: وجائز,tidak
+tf-44-c,3,lengkapi,Hukum mad,Bait 44: وجائز مد وقصر إن فصل ... كل بكلمة وهذا ___,المنفصل,نعم|بدا|واجب,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-45-a,1,pilihan,Hukum mad,Bait 45: lanjutkan → ومثل ذا إن عرض السكون ...,وقفا كتعلمون نستعين,في كلمة وذا بمتصل يعد|بدل كآمنوا وإيمانا خذا|وهي الوجوب والجواز واللزوم,Ingat bab Hukum mad,tidak
+tf-45-b,2,susun,Hukum mad,Susun bait 45 dengan urutan yang benar,ومثل ذا|إن عرض السكون|وقفا|كتعلمون نستعين,,Mulai dari kata pertama: ومثل,tidak
+tf-45-c,3,lengkapi,Hukum mad,Bait 45: ومثل ذا إن عرض السكون ... وقفا ___ نستعين,كتعلمون,وإيمانا|خذا|يكون,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-46-a,1,pilihan,Hukum mad,Bait 46: lanjutkan → أو قدم الهمز على المد وذا ...,بدل كآمنوا وإيمانا خذا,وصلا ووقفا بعد مد طولا|وهي الوجوب والجواز واللزوم|في كلمة وذا بمتصل يعد,Ingat bab Hukum mad,tidak
+tf-46-b,2,susun,Hukum mad,Susun bait 46 dengan urutan yang benar,أو قدم الهمز|على المد وذا|بدل كآمنوا|وإيمانا خذا,,Mulai dari kata pertama: أو,tidak
+tf-46-c,3,lengkapi,Hukum mad,Bait 46: أو قدم الهمز على المد وذا ... بدل كآمنوا ___ خذا,وإيمانا,فتى|خاء|ومن,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-47-a,1,pilihan,Hukum mad,Bait 47: lanjutkan → ولازم إن السكون أصلا ...,وصلا ووقفا بعد مد طولا,وهي الوجوب والجواز واللزوم|بدل كآمنوا وإيمانا خذا|في كلمة وذا بمتصل يعد,Ingat bab Hukum mad,tidak
+tf-47-b,2,susun,Hukum mad,Susun bait 47 dengan urutan yang benar,ولازم إن|السكون أصلا|وصلا ووقفا|بعد مد طولا,,Mulai dari kata pertama: ولازم,tidak
+tf-47-c,3,lengkapi,Hukum mad,Bait 47: ولازم إن السكون أصلا ... وصلا ___ بعد مد طولا,ووقفا,يدغما|والتقى|كبير,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-48-a,1,pilihan,Pembagian mad lazim,Bait 48: lanjutkan → أقسام لازم لديهم أربعه ...,وتلك كلمي وحرفي معه,في لفظ حي طاهر قد انحصر|والمد وسطه فحرفي بدا|مخفف كل إذا لم يدغما,Ingat bab Pembagian mad lazim,tidak
+tf-48-b,2,susun,Pembagian mad lazim,Susun bait 48 dengan urutan yang benar,أقسام لازم|لديهم أربعه|وتلك كلمي|وحرفي معه,,Mulai dari kata pertama: أقسام,tidak
+tf-48-c,3,lengkapi,Pembagian mad lazim,Bait 48: أقسام لازم لديهم أربعه ... وتلك كلمي ___ معه,وحرفي,وهذا|وإيمانا|الأنبياء,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-49-a,1,pilihan,Pembagian mad lazim,Bait 49: lanjutkan → كلاهما مخفف مثقل ...,فهذه أربعة تفصل,فمده مدا طبيعيا ألف|في لفظ حي طاهر قد انحصر|مخفف كل إذا لم يدغما,Ingat bab Pembagian mad lazim,tidak
+tf-49-b,2,susun,Pembagian mad lazim,Susun bait 49 dengan urutan yang benar,كلاهما|مخفف مثقل|فهذه|أربعة تفصل,,Mulai dari kata pertama: كلاهما,tidak
+tf-49-c,3,lengkapi,Pembagian mad lazim,Bait 49: كلاهما مخفف مثقل ... فهذه ___ تفصل,أربعة,علما|نعم|تمامه,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-50-a,1,pilihan,Pembagian mad lazim,Bait 50: lanjutkan → فإن بكلمة سكون اجتمع ...,مع حرف مد فهو كلمي وقع,والمد وسطه فحرفي بدا|صله سحيرا من قطعك ذا اشتهر|فهذه أربعة تفصل,Ingat bab Pembagian mad lazim,tidak
+tf-50-b,2,susun,Pembagian mad lazim,Susun bait 50 dengan urutan yang benar,فإن بكلمة|سكون اجتمع|مع حرف مد|فهو كلمي وقع,,Mulai dari kata pertama: فإن,tidak
+tf-50-c,3,lengkapi,Pembagian mad lazim,Bait 50: فإن بكلمة سكون اجتمع ... مع حرف مد فهو ___ وقع,كلمي,اللام|وذا|ادغام,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-51-a,1,pilihan,Pembagian mad lazim,Bait 51: lanjutkan → أو في ثلاثي الحروف وجدا ...,والمد وسطه فحرفي بدا,في لفظ حي طاهر قد انحصر|مع حرف مد فهو كلمي وقع|وجوده وفي ثمان انحصر,Ingat bab Pembagian mad lazim,tidak
+tf-51-b,2,susun,Pembagian mad lazim,Susun bait 51 dengan urutan yang benar,أو في|ثلاثي الحروف وجدا|والمد وسطه|فحرفي بدا,,Mulai dari kata pertama: أو,tidak
+tf-51-c,3,lengkapi,Pembagian mad lazim,Bait 51: أو في ثلاثي الحروف وجدا ... ___ وسطه فحرفي بدا,والمد,ادغام|فهو|فتى,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-52-a,1,pilihan,Pembagian mad lazim,Bait 52: lanjutkan → كلاهما مثقل إن أدغما ...,مخفف كل إذا لم يدغما,وعين ذو وجهين والطول أخص|مع حرف مد فهو كلمي وقع|وجوده وفي ثمان انحصر,Ingat bab Pembagian mad lazim,tidak
+tf-52-b,2,susun,Pembagian mad lazim,Susun bait 52 dengan urutan yang benar,كلاهما مثقل|إن أدغما|مخفف كل|إذا لم يدغما,,Mulai dari kata pertama: كلاهما,tidak
+tf-52-c,3,lengkapi,Pembagian mad lazim,Bait 52: كلاهما مثقل إن أدغما ... مخفف كل إذا لم ___,يدغما,لفظ|تقى|الصفات,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-53-a,1,pilihan,Pembagian mad lazim,Bait 53: lanjutkan → واللازم الحرفي أول السور ...,وجوده وفي ثمان انحصر,وتلك كلمي وحرفي معه|فهذه أربعة تفصل|مخفف كل إذا لم يدغما,Ingat bab Pembagian mad lazim,tidak
+tf-53-b,2,susun,Pembagian mad lazim,Susun bait 53 dengan urutan yang benar,واللازم الحرفي|أول السور|وجوده وفي|ثمان انحصر,,Mulai dari kata pertama: واللازم,tidak
+tf-53-c,3,lengkapi,Pembagian mad lazim,Bait 53: واللازم الحرفي أول السور ... ___ وفي ثمان انحصر,وجوده,نستعين|يلتزم|صله,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-54-a,1,pilihan,Pembagian mad lazim,Bait 54: lanjutkan → يجمعها حروف كم عسل نقص ...,وعين ذو وجهين والطول أخص,والمد وسطه فحرفي بدا|صله سحيرا من قطعك ذا اشتهر|وتلك كلمي وحرفي معه,Ingat bab Pembagian mad lazim,tidak
+tf-54-b,2,susun,Pembagian mad lazim,Susun bait 54 dengan urutan yang benar,يجمعها حروف|كم عسل نقص|وعين ذو|وجهين والطول أخص,,Mulai dari kata pertama: يجمعها,tidak
+tf-54-c,3,lengkapi,Pembagian mad lazim,Bait 54: يجمعها حروف كم عسل نقص ... وعين ذو وجهين ___ أخص,والطول,فهذه|عندهم|طبيعيا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-55-a,1,pilihan,Pembagian mad lazim,Bait 55: lanjutkan → وما سوى الحرف الثلاثي لا ألف ...,فمده مدا طبيعيا ألف,صله سحيرا من قطعك ذا اشتهر|والمد وسطه فحرفي بدا|وعين ذو وجهين والطول أخص,Ingat bab Pembagian mad lazim,tidak
+tf-55-b,2,susun,Pembagian mad lazim,Susun bait 55 dengan urutan yang benar,وما سوى الحرف|الثلاثي لا ألف|فمده مدا|طبيعيا ألف,,Mulai dari kata pertama: وما,tidak
+tf-55-c,3,lengkapi,Pembagian mad lazim,Bait 55: وما سوى الحرف الثلاثي لا ألف ... فمده مدا ___ ألف,طبيعيا,الشفوي|والتنوين|كلمي,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-56-a,1,pilihan,Pembagian mad lazim,Bait 56: lanjutkan → وذاك أيضا في فواتح السور ...,في لفظ حي طاهر قد انحصر,صله سحيرا من قطعك ذا اشتهر|وعين ذو وجهين والطول أخص|فمده مدا طبيعيا ألف,Ingat bab Pembagian mad lazim,tidak
+tf-56-b,2,susun,Pembagian mad lazim,Susun bait 56 dengan urutan yang benar,وذاك أيضا|في فواتح السور|في لفظ حي|طاهر قد انحصر,,Mulai dari kata pertama: وذاك,tidak
+tf-56-c,3,lengkapi,Pembagian mad lazim,Bait 56: وذاك أيضا في فواتح السور ... في لفظ حي طاهر قد ___,انحصر,تقى|بينمو|ثبتت,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-57-a,1,pilihan,Pembagian mad lazim,Bait 57: lanjutkan → ويجمع الفواتح الأربع عشر ...,صله سحيرا من قطعك ذا اشتهر,وجوده وفي ثمان انحصر|فمده مدا طبيعيا ألف|في لفظ حي طاهر قد انحصر,Ingat bab Pembagian mad lazim,tidak
+tf-57-b,2,susun,Pembagian mad lazim,Susun bait 57 dengan urutan yang benar,ويجمع الفواتح|الأربع عشر|صله سحيرا من|قطعك ذا اشتهر,,Mulai dari kata pertama: ويجمع,tidak
+tf-57-c,3,lengkapi,Pembagian mad lazim,Bait 57: ويجمع الفواتح الأربع عشر ... صله ___ من قطعك ذا اشتهر,سحيرا,للقراء|وآله|أولا,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-58-a,1,pilihan,Penutup,Bait 58: lanjutkan → وتم ذا النظم بحمد الله ...,على تمامه بلا تناهي,وكل قارئ وكل سامع|تاريخها بشرى لمن يتقنها|على ختام الأنبياء أحمدا,Ingat bab Penutup,tidak
+tf-58-b,2,susun,Penutup,Susun bait 58 dengan urutan yang benar,وتم ذا|النظم بحمد الله|على تمامه|بلا تناهي,,Mulai dari kata pertama: وتم,tidak
+tf-58-c,3,lengkapi,Penutup,Bait 58: وتم ذا النظم بحمد الله ... على ___ بلا تناهي,تمامه,والقبول|إذا|المنفصل,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-59-a,1,pilihan,Penutup,Bait 59: lanjutkan → أبياته ند بدا لذ النهى ...,تاريخها بشرى لمن يتقنها,على ختام الأنبياء أحمدا|على تمامه بلا تناهي|وكل قارئ وكل سامع,Ingat bab Penutup,tidak
+tf-59-b,2,susun,Penutup,Susun bait 59 dengan urutan yang benar,أبياته ند|بدا لذ النهى|تاريخها بشرى|لمن يتقنها,,Mulai dari kata pertama: أبياته,tidak
+tf-59-c,3,lengkapi,Penutup,Bait 59: أبياته ند بدا لذ النهى ... ___ بشرى لمن يتقنها,تاريخها,وذا|كهمز|صنوان,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-60-a,1,pilihan,Penutup,Bait 60: lanjutkan → ثم الصلاة والسلام أبدا ...,على ختام الأنبياء أحمدا,تاريخها بشرى لمن يتقنها|على تمامه بلا تناهي|وكل قارئ وكل سامع,Ingat bab Penutup,tidak
+tf-60-b,2,susun,Penutup,Susun bait 60 dengan urutan yang benar,ثم الصلاة|والسلام أبدا|على ختام|الأنبياء أحمدا,,Mulai dari kata pertama: ثم,tidak
+tf-60-c,3,lengkapi,Penutup,Bait 60: ثم الصلاة والسلام أبدا ... على ختام ___ أحمدا,الأنبياء,والتنوين|أيضا|وآله,Ucapkan baitnya pelan-pelan dari awal,tidak
+tf-61-a,1,pilihan,Penutup,Bait 61: lanjutkan → والآل والصحب وكل تابع ...,وكل قارئ وكل سامع,على ختام الأنبياء أحمدا|تاريخها بشرى لمن يتقنها|على تمامه بلا تناهي,Ingat bab Penutup,tidak
+tf-61-b,2,susun,Penutup,Susun bait 61 dengan urutan yang benar,والآل والصحب|وكل تابع|وكل قارئ|وكل سامع,,Mulai dari kata pertama: والآل,tidak
+tf-61-c,3,lengkapi,Penutup,Bait 61: والآل والصحب وكل تابع ... وكل ___ وكل سامع,قارئ,نحو|فحرفي|لمن,Ucapkan baitnya pelan-pelan dari awal,tidak

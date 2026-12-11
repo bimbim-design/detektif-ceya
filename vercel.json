@@ -1,0 +1,4 @@
+{
+  "framework": "vite",
+  "rewrites": [{ "source": "/((?!assets/|icon.svg|sw.js|manifest.webmanifest).*)", "destination": "/index.html" }]
+}
