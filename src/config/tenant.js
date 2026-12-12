@@ -28,6 +28,8 @@ export const defaultSettings = Object.freeze({
   sound: true,
   narasi: true,
   modeTenang: false,
+  modeFokus: false,
+  kunciTingkat: false,
 });
 
 export const SUBJECT_LABEL = {

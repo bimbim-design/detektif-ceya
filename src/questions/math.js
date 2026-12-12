@@ -16,11 +16,22 @@ function distractors(answer, spread = 3) {
   return [...set].map(String);
 }
 
+// meta dipakai untuk menebak jenis kesalahan dan menggambar bantuan (lihat feedback.js)
+// Pengecoh soal cerita sengaja memuat kesalahan umum (menjumlah / mengurangi) supaya bisa didiagnosis.
+function storyOptions(s) {
+  const m = s.meta;
+  const common = m.op === 'mul' ? [m.a + m.b] : [m.total - m.by];
+  const set = new Set([String(s.ans)]);
+  for (const c of common) if (c > 0) set.add(String(c));
+  for (const d of distractors(s.ans, 6)) if (set.size < 4) set.add(d);
+  return [...set];
+}
+
 const STORY = [
-  (a, b) => ({ text: `Ada ${a} rak buku. Tiap rak berisi ${b} kitab. Berapa kitab semuanya?`, ans: a * b }),
-  (a, b) => ({ text: `${a * b} kue dibagi rata ke ${a} piring. Berapa kue di tiap piring?`, ans: b }),
-  (a, b) => ({ text: `Cea menemukan ${a} kotak petunjuk. Tiap kotak berisi ${b} kartu. Berapa kartu semuanya?`, ans: a * b }),
-  (a, b) => ({ text: `${a * b} santri berbaris menjadi ${b} barisan sama panjang. Berapa santri tiap barisan?`, ans: a }),
+  (a, b) => ({ text: `Ada ${a} rak buku. Tiap rak berisi ${b} kitab. Berapa kitab semuanya?`, ans: a * b, meta: { op: 'mul', a, b, unit: 'kitab', group: 'rak' } }),
+  (a, b) => ({ text: `${a * b} kue dibagi rata ke ${a} piring. Berapa kue di tiap piring?`, ans: b, meta: { op: 'div', total: a * b, by: a, unit: 'kue', group: 'piring' } }),
+  (a, b) => ({ text: `Kamu menemukan ${a} kotak petunjuk. Tiap kotak berisi ${b} kartu. Berapa kartu semuanya?`, ans: a * b, meta: { op: 'mul', a, b, unit: 'kartu', group: 'kotak' } }),
+  (a, b) => ({ text: `${a * b} santri berbaris menjadi ${b} barisan sama panjang. Berapa santri tiap barisan?`, ans: a, meta: { op: 'div', total: a * b, by: b, unit: 'santri', group: 'barisan' } }),
 ];
 
 export function makeMathQuestion(level) {
@@ -38,7 +49,8 @@ export function makeMathQuestion(level) {
       topic: 'Perkalian',
       prompt: `${a} × ${b} = ?`,
       answer: String(ans),
-      hint: `${a} × ${b} artinya ${a} ditambah sebanyak ${b} kali.`,
+      hint: `${a} × ${b} artinya ${a} kelompok, isinya masing-masing ${b}.`,
+      meta: { op: 'mul', a, b },
     };
   }
   if (level === 3) {
@@ -51,6 +63,7 @@ export function makeMathQuestion(level) {
       prompt: `${b * ans} : ${b} = ?`,
       answer: String(ans),
       hint: `Cari angka yang kalau dikali ${b} hasilnya ${b * ans}.`,
+      meta: { op: 'div', total: b * ans, by: b },
     };
   }
   if (level === 4) {
@@ -61,8 +74,9 @@ export function makeMathQuestion(level) {
       topic: 'Soal cerita',
       prompt: s.text,
       answer: String(s.ans),
-      options: [String(s.ans), ...distractors(s.ans, 6)],
+      options: storyOptions(s),
       hint: 'Pecah jadi kecil: apa yang diketahui? Apa yang ditanya? Dikali atau dibagi?',
+      meta: s.meta,
     };
   }
   const whole = pick([2, 3, 4, 6, 8]);
@@ -71,11 +85,12 @@ export function makeMathQuestion(level) {
     ...base,
     type: 'pilihan',
     topic: 'Pecahan',
-    prompt: `Sebuah kue dipotong ${whole} sama besar. Cea mengambil ${part} potong. Bagian yang diambil adalah ...`,
+    prompt: `Sebuah kue dipotong ${whole} sama besar. Kamu mengambil ${part} potong. Bagian yang diambil adalah ...`,
     answer: `${part}/${whole}`,
     options: [`${part}/${whole}`, `${whole}/${part}`, `${Math.max(1, whole - part)}/${whole}`, `${part}/${whole + 1}`].filter(
       (v, i, arr) => arr.indexOf(v) === i
     ),
     hint: 'Angka bawah = jumlah semua potongan. Angka atas = yang diambil.',
+    meta: { op: 'frac', part, whole },
   };
 }

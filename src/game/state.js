@@ -131,17 +131,34 @@ export function recordAnswer(s, a) {
 }
 
 /** Tangga kondisi naik jika 2 sesi terakhir di kondisi sekarang akurasinya >= 80%. */
-export function maybeClimbLadder(s) {
+// Kondisi bawaan untuk semua anak: koreksi 3 tahap, tanpa gangguan, tanpa batas waktu.
+export const NORMAL = { id: 'normal', name: 'Normal', desc: 'Koreksi bertahap, tanpa gangguan, tanpa batas waktu', hints: 'auto', timer: false, distraction: false, examMode: false };
+
+/** Kondisi sesi ini: mode latihan fokus (opsional, dinyalakan orang tua) memakai tangga kondisi. */
+export const currentCondition = (s) => (s.settings.modeFokus ? CONDITIONS[s.ladder] || CONDITIONS[0] : NORMAL);
+
+/**
+ * Tangga mode fokus (tidak terlihat anak):
+ * naik kalau 2 sesi terakhir di tingkat itu >= 80%, turun kalau 2 sesi terakhir < 50%.
+ * Tidak bergerak kalau orang tua mengunci tingkatnya.
+ */
+export function moveLadder(s) {
+  if (!s.settings.modeFokus || s.settings.kunciTingkat) return 0;
   const recent = s.sessions.filter((x) => x.completed && x.condition === CONDITIONS[s.ladder].id).slice(-2);
-  if (recent.length === 2 && recent.every((x) => x.accuracy >= 0.8) && s.ladder < CONDITIONS.length - 1) {
+  if (recent.length < 2) return 0;
+  if (recent.every((x) => x.accuracy >= 0.8) && s.ladder < CONDITIONS.length - 1) {
     s.ladder += 1;
-    return true;
+    return 1;
   }
-  return false;
+  if (recent.every((x) => x.accuracy < 0.5) && s.ladder > 0) {
+    s.ladder -= 1;
+    return -1;
+  }
+  return 0;
 }
 
 export function finishSession(s, summary) {
   s.sessions.push(summary);
   if (!s.playDays.includes(summary.date)) s.playDays.push(summary.date);
-  return maybeClimbLadder(s);
+  return moveLadder(s);
 }

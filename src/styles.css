@@ -265,3 +265,21 @@ tbody th { text-align: start; }
 .gender-card svg { display: block; height: 52px; width: auto; }
 .gender-card.on { border-color: var(--navy); background: #ddf2ff; box-shadow: 0 4px 0 var(--navy); }
 .field-help { font-weight: 600; font-size: 14px; color: var(--ink-soft); margin-top: -4px; }
+
+/* Koreksi 3 tahap */
+.banner { max-height: 82dvh; overflow-y: auto; }
+.banner-body { display: grid; gap: 10px; background: rgba(255,255,255,.7); border-radius: 16px; padding: 12px; }
+.visual { display: flex; justify-content: center; }
+.visual svg { max-width: 100%; height: auto; }
+.visual-text { font-weight: 800; font-size: 16px; line-height: 1.35; }
+.answer-line { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--ink); text-align: center; background: #fff; border-radius: 14px; padding: 6px 10px; }
+.skipline { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.skipline span { font-family: var(--display); font-weight: 800; font-size: 18px; min-width: 40px; text-align: center; padding: 4px 8px; border-radius: 10px; background: #fff; border: 2px solid var(--line); color: var(--ink); }
+.skipline span.on { background: var(--green); border-color: var(--green-d); color: #fff; }
+.piece.ok { border-color: var(--green); background: var(--good-bg); box-shadow: 0 4px 0 var(--green); }
+.piece.fix { border-color: var(--orange); background: var(--soft-bg); box-shadow: 0 4px 0 var(--orange); }
+.susun-answer.marks { pointer-events: none; }
+.review li { flex-direction: column; align-items: stretch; }
+.review-q { font-weight: 800; }
+.review-fix { display: grid; gap: 6px; }
+.review-fix .answer-line { font-size: 20px; }

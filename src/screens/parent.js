@@ -1,7 +1,8 @@
 // Halaman orang tua: dikunci PIN, menampilkan tren & catatan pengamatan (bukan diagnosis).
 import { h, mount } from '../ui/dom.js';
 import { tenant, SUBJECT_LABEL } from '../config/tenant.js';
-import { CONDITIONS, rustyTopics, saveState, streakDays } from '../game/state.js';
+import { CONDITIONS, NORMAL, rustyTopics, saveState, streakDays } from '../game/state.js';
+import { ERROR_LABEL } from '../questions/feedback.js';
 import { loadContent } from '../content/loader.js';
 import { hashPin } from '../backend/index.js';
 
@@ -93,7 +94,8 @@ function dashboard(app) {
   const rusty = rustyTopics(state);
 
   // Satu sel: kondisi x mapel -> menunjukkan apakah kemampuan "rumah" terbawa ke kondisi ujian
-  const condRows = CONDITIONS.map((c) => {
+  const ALL_CONDITIONS = [NORMAL, ...CONDITIONS.slice(0, 3), { id: 'ujian', name: 'Ujian Detektif' }];
+  const condRows = ALL_CONDITIONS.filter((c) => recent.some((a) => a.condition === c.id)).map((c) => {
     const inC = recent.filter((a) => a.condition === c.id);
     return h('tr', {}, h('th', {}, c.name), ...tenant.subjects.map((s) => h('td', {}, pct(acc(inC.filter((a) => a.subject === s))))), h('td', {}, inC.filter((a) => !a.skipped).length));
   });
@@ -110,16 +112,22 @@ function dashboard(app) {
     .sort((a, b) => a[1] - b[1])
     .slice(0, 5);
 
+  // Pola kesalahan (jenis kesalahan pada percobaan pertama)
+  const errCount = {};
+  for (const a of recent) if (a.err && a.err !== 'lain' && a.err !== 'hitung') errCount[a.err] = (errCount[a.err] || 0) + 1;
+  const errPatterns = Object.entries(errCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
   const observations = [];
-  const home = acc(recent.filter((a) => a.condition === 'rumah'));
+  const home = acc(recent.filter((a) => a.condition === 'rumah' || a.condition === 'normal'));
   const exam = acc(recent.filter((a) => a.condition === 'kelas' || a.condition === 'ujian'));
   if (home != null && exam != null) {
     observations.push(
       exam >= home - 0.1
-        ? `Akurasi di kondisi kelas/ujian (${pct(exam)}) sudah mendekati kondisi rumah (${pct(home)}).`
-        : `Akurasi turun dari ${pct(home)} (rumah) ke ${pct(exam)} (kelas/ujian). Pola ini sejalan dengan "bisa di rumah, blank di sekolah".`
+        ? `Akurasi saat ujian (${pct(exam)}) sudah mendekati latihan biasa (${pct(home)}).`
+        : `Akurasi turun dari ${pct(home)} (latihan biasa) ke ${pct(exam)} (ujian/kondisi kelas). Anak mungkin butuh latihan dalam suasana ujian.`
     );
   }
+  if (errPatterns.length && errPatterns[0][1] >= 3) observations.push(`Kesalahan yang paling sering: ${ERROR_LABEL[errPatterns[0][0]] || errPatterns[0][0]} (${errPatterns[0][1]} kali).`);
   if (fastWrong >= 5) observations.push(`${fastWrong} jawaban salah diberikan dalam kurang dari 1,5 detik dalam 14 hari terakhir: kemungkinan menjawab sebelum membaca.`);
   if (state.jurus.lewati > 0) observations.push(`Jurus "lewati dulu" sudah dipakai ${state.jurus.lewati} kali.`);
   if (!observations.length) observations.push('Data masih sedikit. Catatan akan muncul setelah beberapa sesi.');
@@ -171,7 +179,8 @@ function dashboard(app) {
     sesi7Hari: week.length,
     rataMenitSesi: avgMin(week),
     akurasiPerMapel14Hari: Object.fromEntries(tenant.subjects.map((s) => [s, acc(recent.filter((a) => a.subject === s))])),
-    akurasiPerKondisi14Hari: Object.fromEntries(CONDITIONS.map((c) => [c.id, acc(recent.filter((a) => a.condition === c.id))])),
+    akurasiPerKondisi14Hari: Object.fromEntries(ALL_CONDITIONS.map((c) => [c.id, acc(recent.filter((a) => a.condition === c.id))])),
+    polaKesalahan: Object.fromEntries(errPatterns.map(([c, n]) => [ERROR_LABEL[c] || c, n])),
     jawabanKilatSalah14Hari: fastWrong,
     dilewati14Hari: skipped,
     jurus: state.jurus,
@@ -217,12 +226,17 @@ function dashboard(app) {
         kpi('Sesi 7 hari', week.length, prevWeek.length ? `minggu lalu ${prevWeek.length}` : ''),
         kpi('Rata menit/sesi', avgMin(week) ? avgMin(week).toFixed(1) : '–', ''),
         kpi('Hari beruntun', streakDays(state), ''),
-        kpi('Kondisi sekarang', CONDITIONS[state.ladder].name, '')
+        kpi('Mode latihan fokus', state.settings.modeFokus ? (CONDITIONS[state.ladder] || CONDITIONS[0]).name : 'Mati', state.settings.modeFokus ? 'tingkat sekarang' : '')
       ),
 
       h('h3', {}, 'Catatan pengamatan'),
       h('ul', { class: 'obs' }, observations.map((o) => h('li', {}, o))),
       h('p', { class: 'muted small' }, 'Catatan ini adalah pola dari permainan, bukan penilaian medis.'),
+
+      h('h3', {}, 'Pola kesalahan'),
+      errPatterns.length
+        ? h('ul', { class: 'plain' }, errPatterns.map(([code, n]) => h('li', {}, `${ERROR_LABEL[code] || code}: ${n} kali`)))
+        : h('p', { class: 'muted' }, 'Belum ada pola kesalahan yang menonjol.'),
 
       h('h3', {}, 'Akurasi 14 hari: kondisi × mapel'),
       h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Kondisi'), ...tenant.subjects.map((s) => h('th', {}, SUBJECT_LABEL[s])), h('th', {}, 'Jml'))), h('tbody', {}, condRows))),
@@ -245,7 +259,29 @@ function dashboard(app) {
       setting('Sesi per hari', 'sessionsPerDay', 1, 6),
       setting('Level terendah', 'minLevel', 1, 5),
       setting('Level tertinggi', 'maxLevel', 1, 5),
-      h('div', { class: 'setting' }, h('span', {}, 'Kondisi latihan'), ladderSel),
+      h('h3', {}, 'Mode latihan fokus'),
+      h('p', { class: 'muted small' }, 'Untuk anak yang mudah terdistraksi atau "blank" saat ujian. Latihan naik bertahap: Rumah → Perpustakaan (ada gangguan kecil) → Kelas (batas waktu longgar) → Misi Ujian. Naik-turun otomatis dan tidak terlihat anak.'),
+      h('label', { class: 'setting' }, h('span', {}, 'Nyalakan mode latihan fokus'), h('input', {
+        type: 'checkbox',
+        checked: state.settings.modeFokus,
+        onchange: async (e) => {
+          state.settings.modeFokus = e.target.checked;
+          await saveState(app.storage, state);
+          dashboard(app);
+        },
+      })),
+      state.settings.modeFokus ? h('div', { class: 'setting' }, h('span', {}, 'Tingkat sekarang'), ladderSel) : null,
+      state.settings.modeFokus
+        ? h('label', { class: 'setting' }, h('span', {}, 'Kunci tingkat (tidak naik/turun otomatis)'), h('input', {
+            type: 'checkbox',
+            checked: state.settings.kunciTingkat,
+            onchange: async (e) => {
+              state.settings.kunciTingkat = e.target.checked;
+              await saveState(app.storage, state);
+            },
+          }))
+        : null,
+      h('h3', {}, 'Lainnya'),
       h('label', { class: 'setting' }, h('span', {}, 'Narasi suara (bahasa Indonesia)'), h('input', {
         type: 'checkbox',
         checked: state.settings.narasi,

@@ -5,8 +5,10 @@ import { speak, stop as stopVoice } from '../ui/voice.js';
 import { sceneSvg, CAST, avatarSvg, icon, detectiveName } from '../ui/art.js';
 import { tenant, SUBJECT_LABEL } from '../config/tenant.js';
 import { chapter1 } from '../story/chapter1.js';
-import { pickQuestions, isCorrect } from '../questions/pick.js';
-import { CONDITIONS, adapt, recordAnswer, finishSession, saveState, rustyTopics } from '../game/state.js';
+import { pickQuestions, isCorrect, prepare } from '../questions/pick.js';
+import { makeMathQuestion } from '../questions/math.js';
+import { diagnose } from '../questions/feedback.js';
+import { adapt, recordAnswer, finishSession, saveState, rustyTopics, currentCondition } from '../game/state.js';
 
 const AR = /[؀-ۿ]/;
 const ASK = {
@@ -22,7 +24,9 @@ export async function sessionScreen(app, params = {}) {
   const { root, state } = app;
   const chapter = chapter1;
   const plan = params.practice ? practicePlan(state) : chapter.sessions[state.sessionIndex];
-  const condition = CONDITIONS[state.ladder];
+  const base = currentCondition(state);
+  // Stage terakhir bab = Ujian Detektif: hasil dilihat di akhir, lengkap dengan pembahasan.
+  const condition = plan.exam ? { ...base, id: 'ujian', name: 'Ujian Detektif', examMode: true, distraction: false } : base;
   const startedAt = Date.now();
   const log = { answered: 0, correct: 0, distracted: 0 };
   const sessionNo = state.sessions.length + 1;
@@ -78,7 +82,7 @@ export async function sessionScreen(app, params = {}) {
     sessionIndex: state.sessionIndex,
     completed: true,
   };
-  const climbed = finishSession(state, summary);
+  finishSession(state, summary);
   if (params.practice) {
     /* latihan karat tidak memajukan cerita */
   } else if (plan.deduction) {
@@ -87,7 +91,7 @@ export async function sessionScreen(app, params = {}) {
     state.sessionIndex = Math.min(state.sessionIndex + 1, chapter.sessions.length - 1);
   }
   await saveState(app.storage, state);
-  await ending(ctx, fill(plan.cliff), summary, climbed ? CONDITIONS[state.ladder] : null);
+  await ending(ctx, fill(plan.cliff), summary);
   stopVoice();
   app.go('home');
 }
@@ -203,9 +207,20 @@ export function breathing(root, state, caption = 'Tarik napas pelan bersama balo
   });
 }
 
+function missionNote(c) {
+  const text = c.examMode
+    ? 'Ujian Detektif! Kerjakan semua soalnya dulu. Hasil dan pembahasannya dilihat di akhir.'
+    : c.timer
+      ? 'Gembok berwaktu! Selesaikan sebelum waktunya habis. Tenang, waktunya longgar.'
+      : c.distraction
+        ? 'Hati-hati, ada kupu-kupu yang suka lewat. Tetap fokus, ya!'
+        : '';
+  return text ? h('div', { class: 'note' }, text) : null;
+}
+
 function missionIntro(ctx, n, total, subject) {
   const text = ASK[subject] || 'Ayo kerjakan misinya!';
-  speak(text);
+  speak(`${text} ${ctx.condition.examMode ? 'Ini Ujian Detektif.' : ''}`);
   return new Promise((resolve) => {
     mount(
       ctx.root,
@@ -214,7 +229,7 @@ function missionIntro(ctx, n, total, subject) {
         { class: 'screen' },
         h('p', { class: 'eyebrow' }, `Misi ${n} dari ${total} · ${SUBJECT_LABEL[subject]}`),
         sceneCard(ctx.plan.scene, ctx.host, text),
-        h('div', { class: 'note' }, h('strong', {}, `Kondisi: ${ctx.condition.name}. `), ctx.condition.desc),
+        missionNote(ctx.condition),
         h('div', { class: 'q-foot' }, h('button', { class: 'btn go big', onclick: () => (sfx.tap(), resolve()) }, 'Mulai misi'))
       )
     );
@@ -225,12 +240,12 @@ function runMission(ctx, questions, subject) {
   const { root, state, condition, log, sessionNo } = ctx;
   return new Promise((resolve, reject) => {
     const queue = questions.map((q) => ({ q, skippedOnce: false, recorded: false }));
-    const total = queue.length;
+    let total = queue.length;
     let doneCount = 0;
     const examResults = [];
     let streak = 0;
     let wrongInRow = 0;
-    const deadline = condition.timer ? Date.now() + total * 40000 : null;
+    const deadline = condition.timer ? Date.now() + questions.length * 40000 : null;
     let timerId = null;
     let banner = null;
 
@@ -256,7 +271,8 @@ function runMission(ctx, questions, subject) {
 
     function record(q, given, skipped, ms, hintUsed) {
       const correct = !skipped && isCorrect(q, given);
-      recordAnswer(state, { t: new Date().toISOString(), id: q.id, subject: q.subject, topic: q.topic, level: q.level, correct, ms, skipped, hintUsed, condition: condition.id, sessionNo });
+      const err = !skipped && !correct ? diagnose(q, given, ctx.app.bank).code : undefined;
+      recordAnswer(state, { t: new Date().toISOString(), id: q.id, subject: q.subject, topic: q.topic, level: q.level, correct, ms, skipped, hintUsed, condition: condition.id, sessionNo, ...(err ? { err } : {}) });
       if (!skipped) {
         log.answered += 1;
         if (correct) log.correct += 1;
@@ -267,7 +283,7 @@ function runMission(ctx, questions, subject) {
       return correct;
     }
 
-    function showBanner(kind, title, sub, btnLabel, onBtn, withStar = false) {
+    function showBanner(kind, title, sub, btnLabel, onBtn, withStar = false, extra = null) {
       closeBanner();
       banner = h(
         'div',
@@ -278,6 +294,7 @@ function runMission(ctx, questions, subject) {
           kind === 'good' ? h('div', { class: 'ok', html: icon.check.replace('stroke="currentColor"', 'stroke="#fff"') + (withStar ? `<span class="burst" style="right:-16px;top:-14px">${icon.star}</span>` : '') }) : null,
           h('div', {}, h('p', { class: 'title' }, title), sub ? h('p', { class: 'sub', dir: 'auto' }, sub) : null)
         ),
+        extra ? h('div', { class: 'banner-body' }, extra) : null,
         h('button', { class: `btn big ${kind === 'good' ? 'primary' : 'go'}`, onclick: () => (sfx.tap(), onBtn()) }, btnLabel)
       );
       root.append(banner);
@@ -301,6 +318,15 @@ function runMission(ctx, questions, subject) {
         checkBtn.disabled = v == null || v === '' || (Array.isArray(v) && v.length !== q.answer.length);
       };
 
+      // Soal mirip diulang di akhir misi (sekali saja per soal).
+      const queueSimilar = () => {
+        if (item.similarQueued || item.similar) return;
+        item.similarQueued = true;
+        const nq = q.subject === 'matematika' ? prepare(makeMathQuestion(q.level)) : prepare(q);
+        queue.push({ q: nq, skippedOnce: false, recorded: false, similar: true });
+        total += 1;
+      };
+
       const submit = () => {
         if (checkBtn.disabled) return;
         const given = answer;
@@ -311,7 +337,7 @@ function runMission(ctx, questions, subject) {
           item.recorded = true;
         }
         if (condition.examMode) {
-          examResults.push({ q, given, correct });
+          examResults.push({ q, given, correct, diag: correct ? null : diagnose(q, given, ctx.app.bank) });
           doneCount += 1;
           return next();
         }
@@ -319,28 +345,49 @@ function runMission(ctx, questions, subject) {
           wrongInRow = 0;
           doneCount += 1;
           sfx.correct();
-          const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+          const praise = item.attempts ? 'Kamu berhasil memperbaikinya. Hebat!' : PRAISE[Math.floor(Math.random() * PRAISE.length)];
           speak(`MasyaAllah, benar! ${praise}`);
           return showBanner('good', 'MasyaAllah, benar!', praise, 'Lanjut', next, true);
         }
+
+        // ---- Koreksi 3 tahap ----
         sfx.wrong();
         wrongInRow += 1;
-        if (condition.hints === 'auto' && firstTry && q.hint) {
-          firstTry = false;
-          hintUsed = true;
-          hintBox.hidden = false;
-          speak(`Belum tepat, tidak apa-apa. ${q.hint}`);
-          showBanner('soft', 'Belum tepat, tidak apa-apa', `Petunjuk: ${q.hint}`, 'Coba lagi', () => {
-            closeBanner();
-            resetAnswer();
-            if (wrongInRow >= 2) breathBtn.classList.add('pulse');
-          });
-          return;
+        item.attempts = (item.attempts || 0) + 1;
+        hintUsed = true;
+        const d = diagnose(q, given, ctx.app.bank);
+        const retry = (opts) => () => {
+          closeBanner();
+          resetAnswer(opts);
+          if (wrongInRow >= 2) breathBtn.classList.add('pulse');
+        };
+
+        if (item.attempts === 1) {
+          // Tahap 1: letak salahnya
+          const marks = d.marks ? piecesRow(given, d.marks, q.rtl) : null;
+          speak(`Belum tepat. ${d.where}`);
+          return showBanner('soft', 'Belum tepat, tidak apa-apa', d.where, 'Coba lagi', retry(), false, marks);
         }
+        if (item.attempts === 2) {
+          // Tahap 2: gambar bantu / bantuan cara berpikir
+          const body = [
+            d.visual ? h('div', { class: 'visual', html: d.visual }) : null,
+            d.visualText ? h('p', { class: 'visual-text', dir: 'auto' }, d.visualText) : null,
+          ].filter(Boolean);
+          speak(`Ayo kita lihat pelan-pelan. ${d.visualText || ''}`);
+          return showBanner('soft', 'Ayo lihat pelan-pelan', q.type === 'susun' ? 'Potongan pertama sudah dipasangkan untukmu.' : null, 'Coba lagi', retry({ lockFirst: true }), false, body.length ? body : null);
+        }
+        // Tahap 3: cara lengkap + jawaban, soal mirip diulang nanti
         doneCount += 1;
-        const shown = Array.isArray(q.answer) ? q.answer.join(' ') : q.answer;
-        speak('Tidak apa-apa. Kita lanjut, ya.');
-        showBanner('soft', 'Tidak apa-apa', `Jawabannya: ${shown}`, 'Lanjut', next);
+        queueSimilar();
+        const body = [
+          d.solution ? h('p', { class: 'visual-text', dir: 'auto' }, d.solution) : null,
+          d.solutionVisual ? h('div', { class: 'visual', html: d.solutionVisual }) : null,
+          h('p', { class: 'answer-line', dir: 'auto' }, d.answerText),
+          h('p', { class: 'visual-text muted' }, 'Soal yang mirip akan muncul lagi nanti, ya!'),
+        ].filter(Boolean);
+        speak(`Ini caranya. ${d.solution || ''} Soal yang mirip akan muncul lagi nanti.`);
+        showBanner('soft', 'Ini caranya', null, 'Lanjut', next, false, body);
       };
       checkBtn.onclick = submit;
 
@@ -368,7 +415,8 @@ function runMission(ctx, questions, subject) {
       const timerBar = deadline ? h('div', { class: 'timer' }, h('div')) : null;
       if (timerBar) {
         clearInterval(timerId);
-        const tick = () => (timerBar.firstChild.style.width = `${(Math.max(0, deadline - Date.now()) / (total * 40000)) * 100}%`);
+        const span = questions.length * 40000;
+        const tick = () => (timerBar.firstChild.style.width = `${(Math.max(0, deadline - Date.now()) / span) * 100}%`);
         tick();
         timerId = setInterval(tick, 500);
       }
@@ -407,6 +455,15 @@ function runMission(ctx, questions, subject) {
 
     next();
   });
+}
+
+// Susunan anak dengan tanda: hijau = sudah di tempat yang benar, oranye = perlu diperbaiki.
+function piecesRow(given, marks, rtl) {
+  return h(
+    'div',
+    { class: 'susun-answer marks', dir: rtl ? 'rtl' : 'ltr' },
+    (given || []).map((t, i) => h('span', { class: `piece${AR.test(t) ? '' : ' latin'} ${marks[i] ? 'ok' : 'fix'}` }, t))
+  );
 }
 
 // Teks Arab digabung per rangkaian supaya urutan kanan-ke-kiri tetap benar.
@@ -450,9 +507,10 @@ function answerArea(q, setAnswer) {
     const answerRow = h('div', { class: 'susun-answer', ...rtl });
     const tray = h('div', { class: 'susun-tray', ...rtl });
     const cls = (t) => `piece${AR.test(t) ? '' : ' latin'}`;
+    let locked = 0; // potongan awal yang dipasang sebagai bantuan (tahap 2)
     const render = () => {
       answerRow.replaceChildren(
-        ...(chosen.length ? chosen.map((p, i) => h('button', { class: `${cls(p.text)} on`, onclick: () => (chosen.splice(i, 1), render()) }, p.text)) : [h('span', { class: 'muted', dir: 'ltr' }, 'Ketuk potongan sesuai urutan')])
+        ...(chosen.length ? chosen.map((p, i) => h('button', { class: `${cls(p.text)} on${i < locked ? ' ok' : ''}`, disabled: i < locked, onclick: () => i >= locked && (chosen.splice(i, 1), render()) }, p.text)) : [h('span', { class: 'muted', dir: 'ltr' }, 'Ketuk potongan sesuai urutan')])
       );
       tray.replaceChildren(
         ...q.pieces
@@ -463,7 +521,19 @@ function answerArea(q, setAnswer) {
       setAnswer(chosen.length === q.pieces.length ? chosen.map((c) => c.text) : null);
     };
     render();
-    return { area: h('div', { style: { display: 'grid', gap: '12px' } }, answerRow, tray), reset: () => ((chosen.length = 0), render()) };
+    const reset = (opts = {}) => {
+      chosen.length = 0;
+      locked = 0;
+      if (opts.lockFirst) {
+        const idx = q.pieces.findIndex((t) => t === q.answer[0]);
+        if (idx >= 0) {
+          chosen.push({ text: q.pieces[idx], idx });
+          locked = 1;
+        }
+      }
+      render();
+    };
+    return { area: h('div', { style: { display: 'grid', gap: '12px' } }, answerRow, tray), reset };
   }
 
   // pilihan & lengkapi
@@ -491,15 +561,35 @@ function answerArea(q, setAnswer) {
 function examReview(root, results) {
   return new Promise((resolve) => {
     const n = results.filter((r) => r.correct).length;
-    speak(`Misi ujian selesai. ${n} dari ${results.length} benar.`);
+    speak(`Ujian selesai. ${n} dari ${results.length} benar. Ayo lihat pembahasannya.`);
     mount(
       root,
       h(
         'section',
         { class: 'screen' },
-        h('p', { class: 'eyebrow' }, 'Hasil Misi Ujian'),
+        h('p', { class: 'eyebrow' }, 'Hasil Ujian Detektif'),
         h('h1', {}, `${n} dari ${results.length} benar`),
-        h('ul', { class: 'review' }, results.map((r) => h('li', { class: r.correct ? 'good' : 'soft' }, h('span', { dir: 'auto' }, r.q.prompt), h('strong', { dir: 'auto' }, Array.isArray(r.q.answer) ? r.q.answer.join(' ') : r.q.answer)))),
+        h(
+          'ul',
+          { class: 'review' },
+          results.map((r) =>
+            h(
+              'li',
+              { class: r.correct ? 'good' : 'soft' },
+              h('div', { class: 'review-q', dir: 'auto' }, r.q.prompt),
+              r.correct
+                ? h('strong', { dir: 'auto' }, `✓ ${Array.isArray(r.q.answer) ? r.q.answer.join(' ') : r.q.answer}`)
+                : h(
+                    'div',
+                    { class: 'review-fix' },
+                    h('p', { dir: 'auto' }, r.diag.where),
+                    r.diag.solution ? h('p', { class: 'muted', dir: 'auto' }, r.diag.solution) : null,
+                    r.diag.solutionVisual ? h('div', { class: 'visual', html: r.diag.solutionVisual }) : null,
+                    h('p', { class: 'answer-line', dir: 'auto' }, r.diag.answerText)
+                  )
+            )
+          )
+        ),
         h('div', { class: 'q-foot' }, h('button', { class: 'btn primary big', onclick: resolve }, 'Lanjut'))
       )
     );
@@ -584,7 +674,7 @@ function deduction(ctx, d) {
   });
 }
 
-function ending(ctx, cliff, summary, newCondition) {
+function ending(ctx, cliff, summary) {
   const mins = Math.max(1, Math.round(summary.durationMs / 60000));
   speak(`Sesi selesai. ${cliff}`);
   return new Promise((resolve) => {
@@ -598,7 +688,6 @@ function ending(ctx, cliff, summary, newCondition) {
         h('h1', {}, 'Sesi selesai!'),
         h('div', { class: 'story-line' }, cliff),
         h('p', { style: { fontWeight: 800 } }, `Kamu fokus ${mins} menit dan menjawab ${summary.answered} soal. MasyaAllah!`),
-        newCondition ? h('p', { class: 'tagline' }, `Naik ke kondisi baru: ${newCondition.name}`) : null,
         h('button', { class: 'btn go big', onclick: resolve }, 'Kembali ke peta')
       )
     );

@@ -26,7 +26,7 @@ export function pickQuestions(state, bank, subject, count) {
   return out;
 }
 
-function prepare(q) {
+export function prepare(q) {
   const copy = { ...q };
   if (q.options) copy.options = shuffle(q.options);
   if (q.type === 'susun') copy.pieces = shuffle(q.answer);

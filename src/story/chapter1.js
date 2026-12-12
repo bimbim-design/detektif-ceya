@@ -68,6 +68,7 @@ export const chapter1 = {
     {
       title: 'Saatnya Menyimpulkan',
       scene: 'perpustakaan',
+      exam: true, // Ujian Detektif: soal campuran, hasil & pembahasan di akhir
       intro: [
         { who: 'narator', text: 'Semua petunjuk sudah terkumpul.' },
         { who: 'ustadzah', text: 'Detektif hebat membaca ulang petunjuknya sebelum menjawab. Siap?' },
