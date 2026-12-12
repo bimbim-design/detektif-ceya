@@ -41,7 +41,7 @@ export function wardrobeScreen(app, params = {}) {
     maxlength: 14,
     autocomplete: 'off',
     autocapitalize: 'words',
-    placeholder: 'Contoh: Kilat, Bintang, Rara',
+    placeholder: 'Nama panggilan, misal: Kilat',
     value: look.name || '',
     'aria-label': 'Nama detektif',
   });
@@ -176,7 +176,7 @@ export function wardrobeScreen(app, params = {}) {
 
   render();
   syncGo();
-  if (onboarding) speak('Halo! Ayo buat detektifmu. Tulis namanya, pilih perempuan atau laki-laki, lalu pilih warna bajunya.');
+  if (onboarding) speak('Halo! Ayo buat detektifmu. Tulis nama panggilanmu, bukan nama lengkap. Lalu pilih perempuan atau laki-laki, dan warna bajunya.');
 
   mount(
     root,
@@ -185,7 +185,7 @@ export function wardrobeScreen(app, params = {}) {
       { class: `screen${onboarding ? '' : ' with-nav'}` },
       h('header', { class: 'topbar' }, h('h1', {}, onboarding ? 'Buat detektifmu' : 'Lemari kostum')),
       stage,
-      h('label', { class: 'field-label' }, 'Nama detektif', nameInput),
+      h('label', { class: 'field-label' }, 'Nama detektif', h('span', { class: 'field-help' }, 'Pakai nama panggilan aja, jangan nama lengkap.'), nameInput),
       nameHint,
       genderRow,
       tabs,
