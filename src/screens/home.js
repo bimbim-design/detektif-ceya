@@ -18,7 +18,7 @@ const SPOTS = [
 
 export function homeScreen(app) {
   const { root, state } = app;
-  if (!state.onboarded) return app.go('wardrobe', { onboarding: true });
+  if (!state.onboarded || !(state.look?.name || '').trim()) return app.go('wardrobe', { onboarding: true });
 
   const chapter = chapter1;
   const done = state.chaptersDone.includes(chapter.id);

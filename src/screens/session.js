@@ -2,7 +2,7 @@
 import { h, mount, wait, today, shuffle } from '../ui/dom.js';
 import { sfx } from '../ui/sound.js';
 import { speak, stop as stopVoice } from '../ui/voice.js';
-import { sceneSvg, CAST, avatarSvg, icon } from '../ui/art.js';
+import { sceneSvg, CAST, avatarSvg, icon, detectiveName } from '../ui/art.js';
 import { tenant, SUBJECT_LABEL } from '../config/tenant.js';
 import { chapter1 } from '../story/chapter1.js';
 import { pickQuestions, isCorrect } from '../questions/pick.js';
@@ -26,7 +26,7 @@ export async function sessionScreen(app, params = {}) {
   const startedAt = Date.now();
   const log = { answered: 0, correct: 0, distracted: 0 };
   const sessionNo = state.sessions.length + 1;
-  const name = app.profile?.name || tenant.playerName;
+  const name = detectiveName(state.look, app.profile?.name || tenant.playerName);
   const fill = (text) => text.replaceAll('{nama}', name);
   const host = plan.intro.find((l) => l.who && l.who !== 'narator')?.who || 'ustadzah';
   const ctx = { root, state, plan, host, condition, log, sessionNo, app };

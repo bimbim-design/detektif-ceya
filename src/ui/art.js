@@ -20,17 +20,37 @@ export const PALETTE = [
   ['Oranye', '#F7630C'], ['Ungu', '#8B5CF6'], ['Toska', '#14B8A6'], ['Biru tua', '#1C3D8F'],
 ];
 
-export const DEFAULT_LOOK = { kerudung: '#FF5DA2', gamis: '#12A4F5', kacamata: false, tas: false, bunga: true };
+export const DEFAULT_LOOK = { name: '', gender: 'perempuan', kerudung: '#FF5DA2', gamis: '#12A4F5', kacamata: false, tas: false, bunga: true };
+// Catatan: untuk karakter laki-laki, `kerudung` dipakai sebagai warna peci dan `gamis` sebagai warna baju.
+
+export const detectiveName = (look, fallback = '') => (look?.name || '').trim() || fallback;
 
 export function avatarSvg(look = DEFAULT_LOOK, size = 120, cls = '') {
   const l = { ...DEFAULT_LOOK, ...look };
   const h = Math.round((size * 160) / 120);
+  const edge = 'stroke="rgba(28,61,143,.35)" stroke-width="2.5"';
+  const tas = l.tas ? `<rect x="88" y="88" width="20" height="26" rx="6" fill="#1C3D8F"/><path d="M92 88 q6-10 12 0" stroke="#1C3D8F" stroke-width="3" fill="none"/>` : '';
+  if (l.gender === 'laki-laki') {
+    return `<svg class="${cls}" viewBox="0 0 120 160" width="${size}" height="${h}" role="img" aria-label="Karakter detektif">
+  <ellipse cx="60" cy="155" rx="34" ry="5" fill="#000" opacity=".1"/>
+  ${tas}
+  <rect x="42" y="128" width="14" height="20" rx="4" fill="#1C3D8F"/><rect x="64" y="128" width="14" height="20" rx="4" fill="#1C3D8F"/>
+  <rect x="36" y="146" width="22" height="9" rx="4.5" fill="#fff"/><rect x="62" y="146" width="22" height="9" rx="4.5" fill="#fff"/>
+  <path d="M30 82 Q60 70 90 82 L96 134 Q60 142 24 134 Z" fill="${l.gamis}" ${edge}/>
+  <path d="M60 78 L60 120" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+  <rect x="52" y="66" width="16" height="14" rx="5" fill="#F5C9A4"/>
+  <ellipse cx="60" cy="50" rx="25" ry="27" fill="#F5C9A4"/>
+  <path d="M35 42 Q35 20 60 20 Q85 20 85 42 Q85 36 60 36 Q35 36 35 42 Z" fill="${l.kerudung}" ${edge}/>
+  <rect x="35" y="34" width="50" height="9" rx="4" fill="${l.kerudung}"/>
+  ${l.kacamata ? `<g fill="none" stroke="#1C3D8F" stroke-width="2.6"><circle cx="51" cy="54" r="7"/><circle cx="69" cy="54" r="7"/><path d="M58 54h4"/></g>` : ''}
+</svg>`;
+  }
   return `<svg class="${cls}" viewBox="0 0 120 160" width="${size}" height="${h}" role="img" aria-label="Karakter detektif">
   <ellipse cx="60" cy="155" rx="36" ry="5" fill="#000" opacity=".1"/>
-  ${l.tas ? `<rect x="88" y="88" width="20" height="26" rx="6" fill="#1C3D8F"/><path d="M92 88 q6-10 12 0" stroke="#1C3D8F" stroke-width="3" fill="none"/>` : ''}
-  <path d="M30 78 Q60 68 90 78 L102 148 Q60 158 18 148 Z" fill="${l.gamis}" stroke="rgba(28,61,143,.35)" stroke-width="2.5"/>
+  ${tas}
+  <path d="M30 78 Q60 68 90 78 L102 148 Q60 158 18 148 Z" fill="${l.gamis}" ${edge}/>
   <rect x="34" y="146" width="20" height="9" rx="4.5" fill="#fff"/><rect x="66" y="146" width="20" height="9" rx="4.5" fill="#fff"/>
-  <path d="M24 56 Q24 14 60 14 Q96 14 96 56 L102 96 Q60 108 18 96 Z" fill="${l.kerudung}" stroke="rgba(28,61,143,.35)" stroke-width="2.5"/>
+  <path d="M24 56 Q24 14 60 14 Q96 14 96 56 L102 96 Q60 108 18 96 Z" fill="${l.kerudung}" ${edge}/>
   <ellipse cx="60" cy="56" rx="22" ry="25" fill="#F5C9A4"/>
   ${l.bunga ? `<circle cx="38" cy="28" r="6" fill="#fff"/><circle cx="38" cy="28" r="2.5" fill="#FFC21A"/><circle cx="50" cy="20" r="6" fill="#fff"/><circle cx="50" cy="20" r="2.5" fill="#FFC21A"/>` : ''}
   ${l.kacamata ? `<g fill="none" stroke="#1C3D8F" stroke-width="2.6"><circle cx="51" cy="54" r="7"/><circle cx="69" cy="54" r="7"/><path d="M58 54h4"/></g>` : ''}
